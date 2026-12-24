@@ -12,6 +12,13 @@
 
 Scrolluma is a Chrome extension for Facebook on the web. It hides what you switch off, takes ads out of the data Facebook sends before they reach the page, and sorts your feed by topic with an AI model that runs on your own computer.
 
+<p align="center">
+  <img src="docs/images/popup-hide.png" width="200" alt="The Hide tab: a switch for each part of Facebook, with today's counts">
+  <img src="docs/images/popup-topics.png" width="200" alt="The Topics tab: topics to see and topics to hide">
+  <img src="docs/images/popup-follow.png" width="200" alt="The Checking link tab: a checked page and a search of Facebook">
+  <img src="docs/images/popup-activity.png" width="200" alt="The Activity tab: what was hidden lately and why">
+</p>
+
 ## What it does
 
 - **Ad blocker.** Removes ads from the feed, groups, pages, Reels, video breaks, Marketplace, search results and the right sidebar. It is on from the start.
@@ -37,6 +44,8 @@ Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> turns Scrolluma on or of
 
 ## Privacy
 
+The full [privacy policy](PRIVACY.md) says what Scrolluma keeps and where. In short:
+
 - Scrolluma only runs on `facebook.com`. It asks for no other sites.
 - Everything stays in your browser. There is no server, no account and no analytics.
 - The AI model is part of the extension and runs on your computer. Posts are never sent anywhere to be read.
@@ -55,7 +64,7 @@ The permissions it asks for:
 
 ## If something stops working
 
-Facebook changes its pages now and then. Scrolluma checks by itself whether it can still read them, and shows a red **!** on its icon when it can't. Open the popup, go to **Activity → Run check-up → Copy report**, and [open an issue](https://github.com/nihansakib/scrolluma/issues/new/choose) with the report. It holds no names and no post text.
+Facebook changes its pages now and then. Scrolluma checks by itself whether it can still read them, and shows a red **!** on its icon when it can't. Open the popup, go to **Activity → Run check-up → Copy report**, and [open an issue](https://github.com/nihansakib/scrolluma/issues/new/choose) with the report. It holds no names and no post text. A security problem goes through [private reporting](SECURITY.md) instead.
 
 ## Development
 
@@ -80,8 +89,10 @@ npm test
 | `follow/` | Reads posts from Facebook's page plugin for Checking link |
 | `tools/ai/` | Rebuilds the AI model and measures its accuracy |
 | `tests/` | Unit tests, browser tests and their test pages |
+| `tools/store/` | Makes the pictures in `docs/` from the real popup |
+| `docs/` | Screenshots, store pictures and [what the Chrome Web Store asks for](docs/chrome-web-store.md) |
 
-Releases are made by pushing a tag that matches the version in `manifest.json`, for example `v9.2.1`. GitHub Actions runs the tests, packs the zip and publishes the release.
+Releases are made by pushing a tag that matches the version in `manifest.json`, for example `v9.2.1`, after adding that version to [CHANGELOG.md](CHANGELOG.md). GitHub Actions runs the tests, packs the zip and publishes the release with the changelog's notes. After a change to the popup, `node tools/store/images.mjs` remakes the pictures.
 
 ## License
 

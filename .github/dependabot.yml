@@ -1,0 +1,12 @@
+# Once a month, a pull request for newer GitHub Actions and test tools.
+# The tests run on it, so a change that breaks something shows up there.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /tests
+    schedule:
+      interval: monthly
