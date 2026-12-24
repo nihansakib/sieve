@@ -1202,7 +1202,8 @@ async function backend(context) {
   const dead = await context.newPage();
   await dead.route(/^https?:/, (route) => route.abort());
   await dead.goto(HOME).catch(() => {});
-  check("a tab without the extension is noticed", /isn't running in this tab.*Refresh Facebook/s.test(await troubleWith(dead)));
+  // Slow machines can take longer than one look for the tab to settle, so look again.
+  await eventually("a tab without the extension is noticed", () => troubleWith(dead), (text) => /isn't running in this tab.*Refresh Facebook/s.test(text));
   await dead.close();
   const access = await context.newPage();
   await access.goto("chrome://extensions");
@@ -1211,10 +1212,10 @@ async function backend(context) {
     await chrome.developerPrivate.updateExtensionConfiguration({ extensionId: id, hostAccess });
   }, hostAccess);
   await allow("ON_CLICK");
-  check("missing access to Facebook is noticed", /out of Facebook.*Allow/s.test(await troubleWith(fb)));
+  await eventually("missing access to Facebook is noticed", () => troubleWith(fb), (text) => /out of Facebook.*Allow/s.test(text));
   if (SHOTS) await popup.screenshot({ path: join(SHOTS, "popup-trouble.png") });
   await allow("ON_ALL_SITES");
-  same("and gone once it is allowed", await troubleWith(fb), "");
+  await eventually("and gone once it is allowed", () => troubleWith(fb), (text) => text === "");
 }
 
 async function popupLooks(context) {

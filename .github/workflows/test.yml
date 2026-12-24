@@ -24,5 +24,10 @@ jobs:
           cache: npm
           cache-dependency-path: tests/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # The runner has what Chrome needs already, so only Chromium is downloaded, once.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+      - run: npx playwright install chromium
       - run: npm test
