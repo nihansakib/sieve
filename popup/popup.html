@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Scrolluma</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon-128.png" alt="" width="30" height="30" />
+      <h1>Scrolluma</h1>
+      <button id="theme" class="icon-button" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+        </svg>
+      </button>
+      <button id="power" class="icon-button" type="button" aria-label="Scrolluma on or off" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 4v7" />
+          <path d="M7.6 7a7.2 7.2 0 1 0 8.8 0" />
+        </svg>
+      </button>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Sections">
+        <button id="tab-facebook" type="button" role="tab" aria-controls="panel-facebook">Facebook</button>
+        <button id="tab-follow" type="button" role="tab" aria-controls="panel-follow">Checking link</button>
+      </div>
+    </header>
+    <p id="trouble" role="alert"></p>
+
+    <section id="panel-facebook" role="tabpanel" aria-labelledby="tab-facebook">
+      <div class="views" id="views" role="tablist" aria-label="Facebook">
+        <button id="view-hide" type="button" role="tab" aria-controls="panel-hide">Hide</button>
+        <button id="view-topics" type="button" role="tab" aria-controls="panel-topics">Topics</button>
+        <button id="view-rules" type="button" role="tab" aria-controls="panel-rules">Rules</button>
+        <button id="view-activity" type="button" role="tab" aria-controls="panel-activity">Activity</button>
+      </div>
+
+      <div id="panel-hide" role="tabpanel" aria-labelledby="view-hide">
+        <!-- A small Facebook. data-part is the toggle that a part belongs to. The
+             list below does the same job for keyboards and screen readers. -->
+        <div id="map" aria-hidden="true">
+          <div class="top">
+            <i class="search" data-part="meta-ai-search"></i>
+            <i class="tab home"></i>
+            <i class="tab" data-part="reels-tab"></i>
+            <i class="tab" data-part="nav-marketplace"></i>
+            <i class="tab" data-part="nav-groups"></i>
+            <i class="tab" data-part="nav-gaming"></i>
+            <i class="me"></i>
+          </div>
+          <div class="left" data-part="left-sidebar">
+            <i></i><i></i><i data-part="meta-ai-sidebar"></i><i></i><i></i><i></i>
+          </div>
+          <div class="center">
+            <div class="stories" data-part="stories"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="posts" data-part="home-feed">
+              <div class="post friend">
+                <b></b><i></i><i class="short"></i>
+                <i class="chip" data-part="meta-ai-posts"></i>
+                <i class="talk" data-part="comments"></i>
+              </div>
+              <div class="post" data-part="sponsored"><b></b><i></i><i class="short"></i></div>
+              <div class="tray" data-part="reels-feed"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="pair">
+                <div class="post" data-part="suggested-posts"><b></b><i></i></div>
+                <div class="post" data-part="people"><b></b><b></b><b></b></div>
+              </div>
+              <div class="pair">
+                <div class="post" data-part="repeated"><i></i><i></i></div>
+                <div class="post" data-part="bait"><i></i><i class="short"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="right" data-part="right-sidebar">
+            <div class="advert" data-part="sidebar-ads"><i></i></div>
+            <div class="contacts" data-part="contacts"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p id="caption" aria-hidden="true"></p>
+
+        <!-- Filled by popup.js from shared/features.js -->
+        <fieldset id="features" class="scroll"><legend>What to hide</legend></fieldset>
+      </div>
+
+      <div id="panel-topics" class="scroll" role="tabpanel" aria-labelledby="view-topics">
+        <section>
+          <h2>I want to see <span id="want-count" class="count"></span></h2>
+          <div class="field">
+            <select id="want-add" aria-label="Add something to see"></select>
+          </div>
+          <form id="want-own" class="field" hidden>
+            <input type="text" maxlength="60" placeholder="arduino, ছাদবাগান" aria-label="Your own topic to see" autocomplete="off" />
+            <button class="button" type="submit">Add</button>
+          </form>
+          <ul id="want" class="chips want"></ul>
+          <div class="row">
+            <label for="others">Everything else</label>
+            <select id="others">
+              <option value="show">Show as usual</option>
+              <option value="fade">Fade</option>
+              <option value="topics">Hide other topics</option>
+              <option value="all">Hide all of it</option>
+            </select>
+          </div>
+          <p id="want-summary" class="help"></p>
+        </section>
+
+        <section>
+          <h2>I don't want to see <span id="avoid-count" class="count"></span></h2>
+          <div class="field">
+            <select id="avoid-add" aria-label="Add something to avoid"></select>
+          </div>
+          <form id="avoid-own" class="field" hidden>
+            <input type="text" maxlength="60" placeholder="arduino, ছাদবাগান" aria-label="Your own topic to avoid" autocomplete="off" />
+            <button class="button" type="submit">Add</button>
+          </form>
+          <ul id="avoid" class="chips avoid"></ul>
+          <p id="avoid-summary" class="help"></p>
+        </section>
+
+        <section id="feed-topics-section" hidden>
+          <h2>In your feed now</h2>
+          <ul id="feed-topics"></ul>
+          <p id="feed-unclear" class="help"></p>
+        </section>
+
+        <section>
+          <h2>Engine</h2>
+          <div class="row">
+            <label for="ai">Read posts with AI</label>
+            <input id="ai" class="switch" type="checkbox" role="switch" />
+          </div>
+          <p id="ai-state" class="help"></p>
+          <div class="row">
+            <label for="strictness">When to decide</label>
+            <select id="strictness">
+              <option value="careful">Only when sure</option>
+              <option value="balanced">Balanced</option>
+              <option value="eager">On the first hint</option>
+            </select>
+          </div>
+          <div class="row">
+            <span class="grow">What it learned</span>
+            <button id="forget" class="link" type="button">Forget</button>
+          </div>
+          <p id="learned" class="help"></p>
+        </section>
+      </div>
+
+      <div id="panel-rules" class="scroll" role="tabpanel" aria-labelledby="view-rules">
+        <section>
+          <h2>Muted words <span id="muted-count" class="count"></span></h2>
+          <form id="word-form" class="field">
+            <input id="word" type="text" maxlength="80" placeholder="cricket, নির্বাচন" aria-label="Words to mute" autocomplete="off" />
+            <button class="button" type="submit">Mute</button>
+          </form>
+          <p class="help">Hides posts with these words in English, Bangla or Banglish.</p>
+          <ul id="words" class="chips"></ul>
+        </section>
+
+        <section>
+          <h2>Feed time</h2>
+          <div class="row">
+            <label for="limit">Daily limit</label>
+            <select id="limit">
+              <option value="0">No limit</option>
+              <option value="10">10 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <div id="spent" class="row">
+            <span id="spent-text" class="grow help"></span>
+            <button id="more-time" class="link" type="button">5 more minutes</button>
+          </div>
+          <div class="row">
+            <label for="hours">Quiet hours</label>
+            <input id="hours" class="switch" type="checkbox" role="switch" />
+          </div>
+          <div id="hours-range" class="row">
+            <span class="grow help">From</span>
+            <input id="from" type="time" aria-label="Quiet hours start" required />
+            <span class="help">to</span>
+            <input id="to" type="time" aria-label="Quiet hours end" required />
+          </div>
+        </section>
+
+        <section>
+          <h2>Your picks</h2>
+          <p id="no-picks" class="help">Use Point and hide, or right-click anything on Facebook.</p>
+          <ul id="picks"></ul>
+        </section>
+
+        <section id="allowed-section">
+          <h2>Always shown</h2>
+          <ul id="allowed"></ul>
+        </section>
+      </div>
+
+      <div id="panel-activity" class="scroll" role="tabpanel" aria-labelledby="view-activity">
+        <section>
+          <div class="row">
+            <span class="grow">Something not hiding?</span>
+            <button id="checkup" class="button" type="button">Run check-up</button>
+          </div>
+          <p id="health" class="help"></p>
+          <div id="checkup-result" hidden>
+            <p id="checkup-summary" class="help" role="status"></p>
+            <ul id="checks"></ul>
+            <button id="copy-report" class="link" type="button">Copy report</button>
+          </div>
+        </section>
+        <section>
+          <h2>Hidden lately <button id="clear-log" class="link" type="button">Clear</button></h2>
+          <p id="no-log" class="help">Posts Scrolluma hides show up here, with the reason.</p>
+          <ol id="log"></ol>
+        </section>
+      </div>
+
+      <p id="notice" role="status"></p>
+      <footer>
+        <button id="pick" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="6" />
+            <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+          </svg>
+          Point and hide
+        </button>
+        <button id="reset" type="button">Turn all off</button>
+      </footer>
+    </section>
+
+    <section id="panel-follow" class="scroll" role="tabpanel" aria-labelledby="tab-follow" hidden>
+      <section>
+        <h2><label for="follow-link">Check a page or profile</label></h2>
+        <form id="follow-form" class="field">
+          <input id="follow-link" type="text" placeholder="Paste its Facebook link" autocomplete="off" spellcheck="false" aria-describedby="follow-error" />
+          <button class="button" type="submit">Check</button>
+        </form>
+        <p id="follow-error" class="help problem" role="alert"></p>
+        <button id="follow-open" class="link" type="button" hidden></button>
+        <p id="no-follows" class="help">Their posts then show in your Facebook feed, new and old. Scroll down as usual to see more.</p>
+        <ul id="follows"></ul>
+      </section>
+
+      <details id="search">
+        <summary>Search Facebook</summary>
+        <form id="search-form" class="field">
+          <input id="search-text" type="text" placeholder="all:jamuna or eid 2023 notun" autocomplete="off" spellcheck="false" aria-label="Search Facebook" aria-describedby="search-says" />
+          <button class="button" type="submit">Search</button>
+        </form>
+        <p id="search-says" class="help" role="status"></p>
+        <ul id="search-ideas" aria-label="Search the same words like this"></ul>
+        <p class="help">Write it in your own words, or use codes. In Chrome's address bar, type scrolluma and a space first.</p>
+        <details id="search-codes">
+          <summary>Search codes, from simple to advanced</summary>
+          <div id="own-codes" hidden>
+            <h3>Yours</h3>
+            <ul></ul>
+          </div>
+        </details>
+      </details>
+
+      <section id="follow-latest" hidden>
+        <h2 id="follow-name"></h2>
+        <p id="follow-about" class="help"></p>
+        <nav id="follow-sections" aria-label="On Facebook"></nav>
+        <div id="follow-posts"></div>
+      </section>
+
+      <section id="follow-feed" hidden>
+        <h2>Your home feed</h2>
+        <div class="row">
+          <label for="follow-panel">Show them in place of my feed</label>
+          <input id="follow-panel" class="switch" type="checkbox" role="switch" />
+        </div>
+        <div class="row">
+          <label for="follow-rest">Posts by anyone else</label>
+          <select id="follow-rest">
+            <option value="show">Show as usual</option>
+            <option value="fade">Fade</option>
+            <option value="hide">Hide</option>
+          </select>
+        </div>
+        <p id="follow-summary" class="help"></p>
+      </section>
+    </section>
+
+    <script src="../shared/features.js"></script>
+    <script src="../shared/follow.js"></script>
+    <script src="../shared/search.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

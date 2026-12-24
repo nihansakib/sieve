@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- A made-up profile page, laid out like Facebook's. It loads 4 older posts at a time, up to 30.
+     Its tabs change the page without loading it again, as Facebook's do. -->
+<html lang="en"><head><meta charset="utf-8" /><title>(2) Karim Ali | Facebook</title><style>
+  body { margin: 0; padding-top: 56px; }
+  [role="banner"] { position: fixed; top: 0; height: 56px; }
+  .sides { display: flex; justify-content: center; gap: 16px; }
+  [aria-posinset] { height: 300px; }
+  @media (max-width: 900px) { .sides { flex-direction: column; } }
+</style></head><body>
+<script type="application/json">{"viewer":{"userID":"999"},"user":{"userID":"100000000000042","url":"x","userVanity":"karim"}}</script>
+<div role="banner">Facebook</div>
+<div role="main">
+  <div data-t="cover" style="height: 500px"><h1>Karim Ali</h1>
+    <div role="tablist"></div>
+  </div>
+  <div id="content"></div>
+</div>
+<script>
+  const content = document.querySelector("#content");
+  const TIMELINE = `<div class="sides">
+    <div data-t="intro" style="width: 360px; height: 600px">Intro. Lives in Dhaka</div>
+    <div style="width: 500px">
+      <div data-t="filters" style="height: 60px">Posts <div role="button">Filters</div></div>
+      <div id="posts"></div>
+      <div data-t="loader" style="height: 40px">Loading</div>
+    </div></div>`;
+  const add = () => {
+    const posts = document.querySelector("#posts");
+    for (let i = 0; posts && i < 4 && posts.children.length < 30; i++) {
+      const number = posts.children.length + 1;
+      posts.insertAdjacentHTML("beforeend", `<div><div aria-posinset="${number}" data-t="post"><h4><a role="link" href="/karim">Karim</a></h4>
+        <div dir="auto">Post number ${number}</div><a href="/karim/posts/${number}">2h</a><button data-comment>Comment</button><div role="article" aria-label="Comment by Rahim">Nice</div></div></div>`);
+    }
+  };
+  function draw() {
+    const part = location.pathname.match(/^\/karim\/(\w+)/)?.[1] ?? "";
+    // Like Facebook in a narrow window: other parts have their own tab only.
+    const tabs = part ? { [part]: part } : { "": "Posts", about: "About", photos: "Photos" };
+    document.querySelector('[role="tablist"]').innerHTML = Object.entries(tabs).map(([path, name]) => `<a href="/karim/${path}">${name}</a>`).join("");
+    if (!part) {
+      content.innerHTML = TIMELINE;
+      add();
+      new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && setTimeout(add, 100)).observe(document.querySelector('[data-t="loader"]'));
+    } else {
+      const sub = part.startsWith("photos") ? '<a href="/karim/photos_of">Photos of Karim</a>' : "";
+      content.innerHTML = `<div style="height: 700px">${sub}<p>This is ${part}</p></div>`;
+    }
+  }
+  // Under a dialog Facebook takes the page out of the flow, and puts it back later.
+  function openDialog() {
+    const main = document.querySelector('[role="main"]');
+    const top = scrollY;
+    Object.assign(main.style, { position: "fixed", top: `${-top}px`, width: "100%" });
+    setTimeout(() => {
+      document.body.insertAdjacentHTML("beforeend", '<div role="dialog" aria-modal="true" style="position: fixed; inset: 40px; background: #fff"><button>Close</button></div>');
+      document.querySelector('[role="dialog"] button').onclick = ({ target }) => {
+        target.parentElement.remove();
+        Object.assign(main.style, { position: "", top: "", width: "" });
+        scrollTo(0, top);
+      };
+    }, 100);
+  }
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-comment]")) return openDialog();
+    const link = event.target.closest('a[href^="/karim"]');
+    if (!link || link.closest("[aria-posinset]")) return;
+    event.preventDefault();
+    history.pushState(null, "", link.getAttribute("href"));
+    setTimeout(draw, 80);
+  });
+  draw();
+</script>
+</body></html>

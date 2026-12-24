@@ -1,0 +1,584 @@
+# Example posts that teach the AI what each topic is. "# topic" starts a topic,
+# then one post per line. "none" holds everyday posts without a topic. After a
+# change, run build.py. Don't copy posts from the tests, or they prove nothing.
+
+# cricket
+মুশফিকের সেঞ্চুরিতে ম্যাচে ফিরলো দল, দিন শেষে লিড ৮৭ রানের
+Rohit and Gill put on 150 for the first wicket, what a partnership
+টস জিতে আগে বোলিং করার সিদ্ধান্ত নিলেন অধিনায়ক
+Last over, 14 needed, and he hits two sixes in a row!
+aj ke jitbe, rangpur naki comilla? ami bolsi rangpur
+The pitch is turning already on day two, spinners will love it
+মোস্তাফিজের কাটারে দিশেহারা ব্যাটসম্যানরা, নিলেন ৪ উইকেট
+তাসকিনের গতির কাছে হার মানলো পুরো টপ অর্ডার
+Bumrah's yorker at the death is just unfair
+wicket er por wicket jacche, ei batting line up diye ki hobe
+He was dropped on 12 and went on to make 94 off 60 balls
+বৃষ্টির কারণে ওয়ানডে পরিত্যক্ত, সিরিজ ড্র
+The umpire gave him out lbw but the review saved him
+ashes test din 3, australia 5 down for 180
+নারী দলের টি-টোয়েন্টি বিশ্বকাপে দারুণ শুরু
+parar math e tape tennis khela, 8 over e 70 korlam amra
+Stokes declares and asks them to chase 320 on the final day
+সাকিবের অলরাউন্ড পারফরম্যান্সে সহজ জয়
+The bowler took a hat-trick in his very first spell
+A batsman can be dismissed in ten different ways, including being bowled or caught
+
+# football
+শেষ মুহূর্তের পেনাল্টিতে জয় পেল রিয়াল মাদ্রিদ
+Haaland with another hat-trick, City are running away with it
+আজ রাতে আর্জেন্টিনার খেলা, কে কে জাগবেন?
+What a save by the keeper in extra time!
+messi er free kick ta dekhso? puro magic
+Arsenal finally beat Liverpool at home, 3-1
+ব্রাজিল কোচ নতুন স্কোয়াড ঘোষণা করলেন, নেইমার নেই
+The manager was sacked after five defeats in a row in the league
+neymar abar injured, ki ar bolbo
+VAR ruled out the goal for offside, total robbery
+বসুন্ধরা কিংসের সাথে আবাহনীর ম্যাচ ড্র
+Our local team won the final on penalties last night
+mbappe real e jaoar por theke psg ar ager moto nai
+ইউরোর সেমিফাইনালে স্পেনের দুর্দান্ত জয়
+He signed a four year contract with the club for 60 million euros
+Two yellow cards in five minutes and we finished the match with ten men
+সাফ চ্যাম্পিয়নশিপে মেয়েদের দলের শিরোপা জয়
+Who should start in midfield on Saturday, Pedri or Gavi?
+bikele mathe football khelbo, 5 jon lagbe aro
+Vinicius dribbled past three defenders and crossed for the header
+
+# politics
+দলের কেন্দ্রীয় কমিটির বৈঠকে আন্দোলনের নতুন কর্মসূচি ঘোষণা
+The senate passed the bill by a narrow margin after a long debate
+সরকারের পদত্যাগের দাবিতে রাজপথে বিক্ষোভ
+He will run for mayor next year, his party confirmed
+ei desh e shob dol e same, khomotay gele shob bhule jay
+রাষ্ট্রপতি নতুন অধ্যাদেশে স্বাক্ষর করেছেন
+Opposition leaders demand an early vote and an interim government
+ছাত্রদের কোটা আন্দোলন নিয়ে মন্ত্রীর বক্তব্য
+The president met his counterpart to talk about the border dispute
+jara desh chalay tara ki shadharon manusher kotha bhabe?
+সংবিধান সংশোধন নিয়ে দুই দলের মধ্যে মতবিরোধ
+Protesters filled the square, calling for an end to corruption
+জামায়াত ও এনসিপির নেতাদের যৌথ সভা
+Parliament was dissolved and a date set for the polls
+upazila chairman er election e ke darabe ebar
+The new prime minister promised to cut taxes and reform the police
+স্বৈরাচারের বিরুদ্ধে জনগণের ঐক্য দরকার
+India and Pakistan agree to restart talks after months of tension
+mp shaheb elakay ashsen, rasta bondho
+The colonies declared independence and wrote their own constitution
+
+# news
+এক নজরে আজকের গুরুত্বপূর্ণ সব খবর
+Live updates: power restored to most areas, officials say
+টিভির পর্দায় চোখ রাখুন, রাত নয়টার সংবাদে থাকছে বিস্তারিত
+Our correspondent reports from the scene
+আগামীকাল সারাদেশে সরকারি ছুটি ঘোষণা
+According to the ministry, the bridge will open to traffic next week
+aj sondhay tv te dekhlam khobor ta, shotti naki?
+Top stories this morning, all in two minutes
+দেশের বিভিন্ন জেলায় বন্যা পরিস্থিতির অবনতি
+Strong earthquake felt in several districts, no damage reported so far
+আবহাওয়া অফিস বলছে, আগামী তিন দিন ভারী বৃষ্টি হতে পারে
+The paper published its investigation on the front page today
+ঘূর্ণিঝড় উপকূলের দিকে এগোচ্ছে, ১০ নম্বর মহাবিপদ সংকেত
+Cyclone warning raised for the coast, thousands moved to shelters
+metro rail bondho, kokhon chalu hobe ekhono janay nai
+Schools to stay closed on Monday because of the heat, the government announced
+গ্যাস সংকটে রাজধানীর অনেক এলাকায় চুলা জ্বলছে না
+Press release: the results will be announced on Thursday
+বিশেষ প্রতিবেদন: কেন বারবার তলিয়ে যায় শহরের রাস্তা
+Subscribe to our channel for news every hour
+
+# violence
+ছিনতাইকারীর ছুরিকাঘাতে আহত তরুণ হাসপাতালে
+A man was arrested for stabbing his neighbour
+ট্রাকের ধাক্কায় মোটরসাইকেল আরোহীর মৃত্যু
+Gunmen opened fire at a crowded market, at least nine dead
+jatrabarite bus ulte giye 12 jon ahoto
+গৃহবধূর ঝুলন্ত মরদেহ উদ্ধার, স্বামী পলাতক
+Police found the body near the river and are looking for witnesses
+কারখানায় আগুন, ভেতরে আটকা পড়েছেন অনেকে
+Airstrikes hit the city overnight, hospitals are full of wounded people
+kalke rate amader elakay dakati hoise, shobai shabdhane thaiken
+ধর্ষণের অভিযোগে যুবক গ্রেপ্তার
+Robbers took jewellery and cash at gunpoint from a house in the suburb
+লঞ্চডুবিতে নিখোঁজ ২০ জনের সন্ধানে ডুবুরিরা
+He got life in prison for the murder of his business partner
+দুই গ্রুপের সংঘর্ষে রণক্ষেত্র পুরো এলাকা
+Crash on the motorway: three cars, one driver killed
+maramari te ekjon mara geche, police ashche
+শিশু অপহরণের ঘটনায় তিনজন আটক
+Soldiers fired on the crowd and the war spread to the north
+Security camera shows the thief breaking the shop window
+
+# movies
+নতুন ওয়েব সিরিজের প্রথম পর্ব আজ রাত আটটায়
+Just finished Breaking Bad again, still the best show ever made
+মোশাররফ করিমের অভিনয় মানেই অন্য কিছু
+The director says the sequel will be darker than the first film
+hall e giye dekhlam, interval er por theke kanna thamate pari nai
+Nolan's new film is three hours long and worth every minute
+চঞ্চল চৌধুরীর নতুন ছবির পোস্টার প্রকাশ
+She won best actress for playing a blind detective
+netflix e ki dekha jay ekhon? bhalo thriller suggest koren
+সিনেমাটি বক্স অফিসে প্রথম সপ্তাহে ৫০ কোটি আয় করেছে
+Episode 6 had the best plot twist of the season
+পুরোনো দিনের বাংলা ছবির নায়ক রাজ্জাককে মনে আছে?
+Shah Rukh Khan shooting in Spain, pictures from the set leaked
+ঈদের বিশেষ টেলিফিল্ম, দেখতে ভুলবেন না
+The actor refused the role twice before saying yes
+bachelor point er notun season kobe ashbe
+অভিনেত্রী জয়া আহসান পেলেন আন্তর্জাতিক পুরস্কার
+This anime made me cry at two in the morning
+Behind the scenes: how they filmed the train crash without any effects
+The audience stood up and clapped for ten minutes at the festival
+
+# music
+মন ছুঁয়ে যাওয়া এই লোকগীতি শুনুন হেডফোন লাগিয়ে
+Their new album drops on Friday and I can't wait
+আইয়ুব বাচ্চুর গিটারের সেই সুর আজও কানে বাজে
+Tonight on stage: two bands, one DJ, free entry
+tahsan er notun gaan ta loop e cholche shokal theke
+রবীন্দ্রসঙ্গীতের আসর বসছে শুক্রবার সন্ধ্যায়
+She writes all her own lyrics and plays the piano
+Coldplay tickets sold out in eight minutes
+বাউল গানের মেলায় মানুষের ঢল
+This cover is better than the original, change my mind
+ar koyta din por amader band er first single release hobe
+জেমসের কনসার্টে গলা মিলিয়ে গাইলো হাজারো মানুষ
+The bass line in this track is unreal
+নজরুলগীতি গেয়ে মুগ্ধ করলেন ছোট্ট মেয়েটি
+Learning the violin at 40, here is month three
+arijit singh er voice e ki jeno ache
+Official lyric video out now, link in comments
+তবলা আর বাঁশির যুগলবন্দী
+She sang the high notes live without any backing track
+Jazz grew out of blues and ragtime in New Orleans
+
+# religion
+ফজরের নামাজ পড়ে দিনটা শুরু করুন
+Sunday mass was beautiful, the choir sang so well
+রাসূল (সা.) বলেছেন, তোমাদের মধ্যে সেই উত্তম যে কোরআন শেখে
+Say Alhamdulillah for everything you have today
+রমজানে রোজা রাখার ফজিলত ও নিয়ম
+allah amader shobaike hedayet dan korun, amin
+দুর্গাপূজার মণ্ডপে মণ্ডপে ভক্তদের ভিড়
+Jesus said, love your neighbour as yourself
+শবে বরাতের রাতে যে দোয়া পড়বেন
+A verse to start your week: the Lord is my shepherd
+hajj er jonno ki ki prostuti nite hoy
+মাওলানার ওয়াজ শুনে চোখে পানি চলে এলো
+Happy Janmashtami to all devotees of Krishna
+জান্নাতে যাওয়ার সহজ আমল
+The monks at the temple meditate before sunrise
+zakat kader upor foroz, jene nin
+সূরা ইয়াসিনের বাংলা অর্থসহ তিলাওয়াত
+Easter service starts at nine, everyone is welcome
+মৃত্যুর পর কবরের জীবন সম্পর্কে ইসলাম কী বলে
+Pilgrims walk seven times around the Kaaba
+
+# food
+ডিম আর আলু দিয়ে দশ মিনিটে নাস্তা বানিয়ে ফেলুন
+Slow cooked lamb with garlic and rosemary, recipe below
+পুরান ঢাকার কাচ্চির স্বাদ আর কোথাও পাই না
+This café does the best cheesecake in town
+ma er hater bhuna khichuri ar begun bhaja
+সর্ষে ইলিশ রান্নার সহজ পদ্ধতি
+Add two spoons of sugar, mix well and bake for 25 minutes
+ফুচকা খেতে কার কার ভালো লাগে?
+burger ta khub juicy chilo, price 250, rating 9/10
+শীতের পিঠাপুলি বানানোর ধুম পড়েছে ঘরে ঘরে
+I tried making sourdough bread and it actually rose
+নতুন রেস্টুরেন্টের বুফেতে ৮০ পদের খাবার
+dupure ki ranna korlen aj? amar basay shutki
+Fresh mangoes from Rajshahi, so sweet this year
+চায়ের সাথে গরম গরম সিঙ্গারা
+The curry was too spicy but the naan was perfect
+আচার বানানোর গোপন মসলা
+Friday lunch with the family: beef tehari and borhani
+Boil the pasta, save some of the water, then add the cheese
+momo ar chowmein, street food er raja
+
+# tech
+এই অ্যাপটি দিয়ে পুরোনো ছবি ঝকঝকে করে ফেলুন
+The new iPhone has a better camera but the same battery
+হোয়াটসঅ্যাপে এলো নতুন ফিচার, এক নম্বরে দুই ফোন
+How to speed up Windows in five steps
+amar laptop on hocche na, black screen, keu help koren
+পাসওয়ার্ড হ্যাক হওয়া থেকে বাঁচার উপায়
+Google releases a new AI model that writes code
+ওয়াইফাই স্পিড কম? রাউটারের সেটিংসটা দেখে নিন
+Python or Java, what should a beginner learn first?
+phone ta notun nilam, 8gb ram 256 storage, display oshadharon
+স্যামসাংয়ের নতুন ফোল্ডিং ফোনের দাম কত
+My website went down because the server ran out of disk space
+ফেসবুক আইডি রিকভার করার নিয়ম
+Robots are now packing boxes in this warehouse
+chatgpt diye assignment korle sir ra ki bujhe?
+চার্জ দ্রুত শেষ হয়ে যাচ্ছে? ফোনের এই অপশনটি বন্ধ করুন
+The update fixes a security hole in the browser, install it today
+এক্সেলের দশটি শর্টকাট যা কাজ সহজ করবে
+Computers store information as ones and zeros
+I built my first PC this weekend and it booted on the first try
+
+# education
+এসএসসি ২০২৬ ব্যাচের গণিত সাজেশন
+Scholarships in Germany for Bangladeshi students, how to apply
+ঢাকা বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষার ফল প্রকাশ
+Final exams start Monday and I have three chapters left
+math e abar fail, ebar sir ke ki bolbo
+ইংরেজি শেখার সহজ কৌশল: প্রতিদিন দশটি নতুন শব্দ
+Our teacher made us write the essay again
+জাতীয় বিশ্ববিদ্যালয়ের অনার্স প্রথম বর্ষের রুটিন
+ajke class hobe na, ma'am oshustho
+My thesis is finally submitted after four years
+ক্যাডেট কলেজে ভর্তির প্রস্তুতি নেবেন যেভাবে
+Free online course on statistics from a top university
+পাঠ্যবইয়ে আসছে বড় পরিবর্তন
+Graduation day! Four years, one degree, many friends
+hsc er por medical naki engineering, ki kora uchit
+শিক্ষার্থীদের জন্য বিনামূল্যে কোচিং
+The school library is open until eight during exam week
+নবম শ্রেণির পদার্থবিজ্ঞান তৃতীয় অধ্যায়ের নোট
+Students learn better when they teach each other
+Kids in this village walk an hour to get to school
+
+# jobs
+ব্র্যাকে নিয়োগ, আবেদন করা যাবে ৩০ তারিখ পর্যন্ত
+Looking for a junior accountant, two years of experience, send your CV
+ইন্টারভিউতে এই পাঁচটি প্রশ্ন প্রায়ই করা হয়
+I got the job! I start on the first of next month
+ajke interview chilo, mone hoy bhalo hoise
+সরকারি চাকরির বয়সসীমা নিয়ে নতুন সিদ্ধান্ত
+Remote position for a web developer, apply by Friday
+সেনাবাহিনীতে সৈনিক পদে লোক নেওয়া হবে
+How to write a cover letter that gets read
+bekar boshe achi 6 mash, kono chakri thakle janaben
+গার্মেন্টসে অপারেটর আবশ্যক, বেতন আলোচনা সাপেক্ষে
+My boss rejected my leave again, time to resign
+শিক্ষক নিবন্ধন পরীক্ষার তারিখ ঘোষণা
+We are looking for a driver and a delivery man in Uttara
+bank job er preparation kivabe shuru korbo
+অভিজ্ঞতা ছাড়াই পার্ট টাইম চাকরির সুযোগ
+The company laid off two hundred workers this week
+বিসিএস ক্যাডার হওয়ার গল্প
+Vacancy: nurse, full time, night shifts, good benefits
+Five skills employers want on your resume this year
+
+# money
+সঞ্চয়পত্রের মুনাফার হার কমলো
+Gold prices reach a record high as investors look for safety
+মাত্র দশ হাজার টাকা দিয়ে শুরু করা যায় এমন ব্যবসা
+Put a little aside every month and let compound interest work
+dollar er dam abar barlo, import kora mushkil
+ব্যাংক থেকে লোন নিতে যা যা কাগজ লাগে
+The central bank raised interest rates to fight inflation
+রেমিট্যান্স পাঠালে আড়াই শতাংশ প্রণোদনা
+I quit my job and my shop now earns more than my salary did
+fiverr theke prothom order pelam, 50 dollar
+মূল্যস্ফীতিতে দিশেহারা মধ্যবিত্ত
+Ethereum is down 8% and everyone is panicking
+আয়কর রিটার্ন জমা দেওয়ার শেষ সময় ৩০ নভেম্বর
+How to make a monthly budget and stick to it
+share bazar e loss kheye ekhon matha noshto
+ছোট উদ্যোক্তাদের জন্য সহজ শর্তে ঋণ
+The startup raised two million dollars from investors
+অনলাইনে আয় করার পাঁচটি বিশ্বস্ত মাধ্যম
+Trade between the two countries grew by ten percent
+Never invest money you can't afford to lose
+
+# shopping
+স্টক সীমিত! আজই অর্ডার করতে ইনবক্স করুন
+Buy one get one free on all shoes this weekend
+সারা দেশে হোম ডেলিভারি, পণ্য হাতে পেয়ে টাকা দিন
+New arrivals are in, tap the link to shop
+price 650 taka, delivery charge 60, inbox e order koren
+ঈদ অফার: সব পাঞ্জাবিতে ৩০% ছাড়
+Flash sale starts at midnight, prices from 199
+আমাদের শোরুমে চলে আসুন, মিরপুর ১০
+Use code SAVE20 for twenty percent off your first order
+original product, 7 din er replacement guarantee
+কম্বলের পাইকারি দাম জানতে কল করুন
+Pre-order now, only 50 pieces left
+ঘড়ি, ব্যাগ, সানগ্লাস সব এক জায়গায়
+Selling my old sofa, good condition, 5000, pick up only
+daraz 11.11 e ki ki kinlen apnara?
+গৃহস্থালির দরকারি গ্যাজেট এখন অর্ধেক দামে
+Limited offer for our followers, message us to book yours
+কোয়ালিটি নিয়ে কোনো আপস নয়, রিভিউ দেখে কিনুন
+Wholesale rates for shop owners, minimum 20 pieces
+The kettle arrived broken and the seller won't refund me
+
+# health
+উচ্চ রক্তচাপ নিয়ন্ত্রণে রাখতে যে খাবার এড়িয়ে চলবেন
+Drink more water and sleep eight hours, your skin will thank you
+শিশুর জ্বর হলে কী করবেন, জানালেন চিকিৎসক
+Week six of going to the gym and I can finally do a pull-up
+gas er bethay ki khaite pari? keu janle bolen
+ক্যান্সারের প্রাথমিক লক্ষণগুলো জেনে রাখুন
+The vaccine protects children against measles
+ঘুম না আসার কারণ ও প্রতিকার
+Signs of depression people often ignore
+amar ammur operation kal, shobai dua korben
+গর্ভবতী মায়ের যত্ন ও খাবার তালিকা
+Walk thirty minutes a day to keep your heart healthy
+কিডনি ভালো রাখার পাঁচটি অভ্যাস
+Yoga for a stiff neck, do this every morning
+o negative blood lagbe, dhaka medical, joruri
+চোখের নিচে কালো দাগ কেন হয়
+Doctors warn about a new strain of flu this winter
+দাঁতের ব্যথা কমানোর ঘরোয়া টোটকা
+I lost 12 kilos in six months without starving
+The infection spreads through coughing and dirty hands
+
+# travel
+সেন্টমার্টিনে যাওয়ার জাহাজের টিকিটের দাম ও সময়সূচি
+Three days in Istanbul: what to see and where to stay
+বান্দরবানের নীলগিরিতে মেঘের রাজ্যে
+Our flight was delayed six hours but the beach made up for it
+sylhet jabo next week, hotel suggest koren keu
+কম খরচে দার্জিলিং ঘুরে আসুন
+Best season to visit Nepal for trekking
+পদ্মা সেতু পার হয়ে কুয়াকাটার পথে
+Sunset from the ferry, this view never gets old
+bandarban tour, 2 din 1 raat, jon proti 4500
+থাইল্যান্ডের ভিসা পেতে কী কী কাগজ লাগে
+Backpacking through Vietnam with one small bag
+সুন্দরবনের গভীরে তিন দিনের নৌভ্রমণ
+The hotel had a pool on the roof and breakfast was included
+passport er meyad 6 mash er kom hole ki jaoa jay?
+ঝর্ণার পানিতে গোসল, পাহাড়ি পথে হাঁটা
+Road trip along the coast, we stopped in every little town
+মালদ্বীপে হানিমুনের প্যাকেজ
+You need a permit to enter the national park, buy it at the gate
+The old town is small enough to see on foot in a day
+
+# comedy
+বউ বলল বাজারে যাও, আমি বললাম স্বপ্নে যাচ্ছি 😂
+My dog has more followers than me and I'm not okay 😂
+শিক্ষক: তুমি দেরি করলে কেন? ছাত্র: স্যার, স্কুল তো আগে শুরু হয়েছে 🤣
+When you open the front camera by accident
+hashte hashte pet betha hoye gelo bhai 🤣🤣
+সিঙ্গেলদের ভ্যালেন্টাইন ডে যেমন কাটে 😆
+Why did the chicken cross the road? To avoid this conversation
+বল্টু আর তার বাবার মজার কাহিনী
+Me: I'll sleep early tonight. Also me at 4 am:
+bondhu: treat dibi? ami: number ta bondho ache 😂
+জামাই শ্বশুরবাড়িতে গিয়ে যে কাণ্ড করলো
+This prank on my brother went too far, wait for the end
+গোপাল ভাঁড়ের হাসির গল্প
+His stand-up about airport security had me in tears
+tag that friend je shob shomoy late kore 😂😂
+যারা সকালে পাঁচটা অ্যালার্ম দেয় তাদের জন্য এই পোস্ট 🤣
+Nobody: Absolutely nobody: My mum at 6 am with the vacuum cleaner
+মজার ভিডিও, শেষ পর্যন্ত দেখলে হাসতে হাসতে শেষ
+I told my boss a joke about unemployment, it didn't work
+Dad jokes are how eye roll
+
+# fashion
+জামদানির সাথে মানানসই গয়না কীভাবে বাছবেন
+Three ways to style a white shirt
+এই শীতে ট্রেন্ডে আছে ওভারসাইজড সোয়েটার
+My favourite red lipstick for a summer evening
+hijab style 5 minute e, shohoj tutorial
+চুল পড়া বন্ধে ও চুল লম্বা করতে যে তেল মাখবেন
+Paris fashion week was all about big coats
+মেহেদির নতুন ডিজাইন, ঈদের জন্য
+Got my hair cut short and I love it
+biye te ki porbo, saree naki lehenga?
+ত্বক উজ্জ্বল করতে রাতে যে ক্রিম ব্যবহার করবেন
+These heels look amazing but my feet hurt
+ছেলেদের পাঞ্জাবির নতুন কালেকশন
+Bridal makeup from this morning, soft and natural
+skin e brown spot, kon serum ta bhalo hobe
+সুতি থ্রিপিস, গরমে আরামদায়ক
+How to match your bag with your shoes
+নখের যত্ন ও নেইল আর্ট আইডিয়া
+Vintage denim jacket, found it for ten pounds
+The designer showed silk dresses in gold and green
+
+# gaming
+পাবজির নতুন সিজনে এলো দারুণ সব স্কিন
+Finally beat the last boss in Elden Ring after 60 tries
+ফ্রি ফায়ারে ডায়মন্ড টপ আপ করার নিয়ম
+Streaming GTA tonight at nine, come hang out
+clash of clans e th 14 e uthlam aj
+মোবাইল লিজেন্ডসে মিথিক র‍্যাংকে উঠলাম
+Which graphics card do I need for Cyberpunk at 60 fps?
+ই-ফুটবলের নতুন আপডেট কেমন লাগলো
+Nintendo announced a new Zelda for next spring
+squad e ekjon kom, headshot marte parle ashen
+মাইনক্রাফটে নিজের শহর বানালাম
+Our clan won the tournament, 32 teams played
+প্লেস্টেশন ফাইভের দাম কমলো
+He speedran the whole game in under an hour
+ajke sara raat valo cholbe, rank push
+ফ্রি ফায়ার ক্লান ওয়ারে জয়েন করতে আইডি দিন
+The controller drift on my Xbox is driving me mad
+রোবলক্সে ছোটদের জন্য সেরা গেম
+Patch notes are out, they nerfed my main again
+New skins in the battle pass look great this season
+
+# science
+চাঁদের মাটিতে পানির চিহ্ন পেয়েছেন বিজ্ঞানীরা
+The James Webb telescope took a picture of a galaxy 13 billion years old
+ডাইনোসরের জীবাশ্ম পাওয়া গেছে মঙ্গোলিয়ায়
+Why is the sky blue? It has to do with how light scatters
+alo er goti sekend e 3 lakh kilometer
+আকাশে দেখা যাবে উল্কাবৃষ্টি, আগামী সপ্তাহে
+Researchers found a new species of frog in the Amazon
+মানুষের মস্তিষ্ক কীভাবে স্মৃতি জমা রাখে
+Atoms are made of protons, neutrons and electrons
+black hole er bhitore gele ki hobe?
+জলবায়ু পরিবর্তনে গলছে মেরুর বরফ
+Scientists grew a tiny heart in the lab from stem cells
+সূর্যগ্রহণ কেন হয়, সহজ ব্যাখ্যা
+The rocket carried two satellites into orbit
+DNA er gothon abishkar korechilo ke
+আইনস্টাইনের আপেক্ষিকতা তত্ত্ব
+Plants turn sunlight into energy through photosynthesis
+ভূমিকম্প কেন হয়, মাটির নিচে কী ঘটে
+The chemical reaction gives off heat and turns the liquid green
+Archaeologists dated the bones to 4000 BC
+
+# vehicles
+পালসার এন১৬০ বনাম এফজেড, কোনটা কিনবেন?
+Tesla's new model goes from 0 to 100 in three seconds
+গাড়ির ইঞ্জিন অয়েল কতদিন পরপর বদলাবেন
+Rode 300 km today on my old Royal Enfield
+r15 er mileage koto paitesen apnara?
+ড্রাইভিং লাইসেন্স করার নিয়ম ও খরচ
+Changed the brake pads myself, saved a lot
+নতুন টয়োটা করোলা আসছে হাইব্রিড ইঞ্জিনে
+Sold my car and bought an electric scooter
+bike er chain loose, kon garage e nibo
+সেকেন্ড হ্যান্ড গাড়ি কেনার আগে যা দেখবেন
+The truck has a six litre diesel engine and four wheel drive
+বাইক সার্ভিসিংয়ে কত খরচ হলো
+BMW or Audi, which one would you take?
+helmet chara bike chalaben na, full face helmet nin
+হোন্ডা বাজারে আনলো নতুন ১২৫ সিসি
+The tyres are worn out, time for a new set
+সিএনজি না এলপিজি, গাড়ির জন্য কোনটা ভালো
+Detailing this black Mustang took us two days
+Petrol or hybrid, what makes sense for city driving?
+
+# animals
+আমাদের নতুন কবুতর জোড়া ডিম দিয়েছে
+My cat knocks every glass off the table
+রাস্তায় পড়ে থাকা কুকুরছানাটিকে বাঁচালেন তরুণী
+Elephants remember faces for decades
+biral ta 3 din dhore kichu khacche na, ki korbo
+সুন্দরবনে বাঘের সংখ্যা বেড়েছে
+Our rabbit had five babies last night
+খামারে গরুর যত্ন নেবেন যেভাবে
+A dolphin followed our boat for an hour
+persian cat er jonno kon khabar bhalo
+অ্যাকুরিয়ামের মাছ মরে যাচ্ছে কেন
+This parrot can say thirty words
+পাখিদের জন্য ছাদে পানি রাখুন এই গরমে
+Adopted a three legged dog today, his name is Lucky
+kukur kamrale ki korte hobe
+চিড়িয়াখানায় জন্ম নিল জিরাফ শাবক
+Lions hunt in groups, the females do most of the work
+ছাগলের বাচ্চাটা সারাদিন লাফায়
+The snake was hiding under the washing machine
+Please keep your pets indoors tonight because of the fireworks
+
+# relationships
+গায়ে হলুদের অনুষ্ঠানের কিছু মুহূর্ত
+He proposed on the bridge and I said yes!
+ভালোবাসার মানুষটাকে সময় দিন
+Long distance is hard but we talk every night
+amader biye hoise 3 bochor holo aj
+স্বামী-স্ত্রীর ঝগড়া মেটানোর উপায়
+She left me after six years and I still don't know why
+প্রথম প্রেমের কথা কি ভোলা যায়
+Happy anniversary to my wife, ten years and counting
+crush ke kivabe bolbo, buddhi den
+বিবাহবিচ্ছেদ বাড়ছে কেন
+Never go to bed angry at your partner
+পরিবারের পছন্দে বিয়ে নাকি নিজের পছন্দে?
+My boyfriend forgot my birthday again
+tumi chara ami kichu na, i love you
+শাশুড়ি-বউয়ের সম্পর্ক ভালো রাখতে যা করবেন
+Dating after a divorce is strange
+বউভাতের ছবি আর বর-কনের হাসি
+Trust is everything between two people who love each other
+Save the date: we are getting married in March!
+
+# none
+Good night everyone, see you tomorrow
+শুভ জন্মদিন বন্ধু, অনেক অনেক শুভকামনা
+আজ আকাশটা খুব সুন্দর
+Just woke up from a long nap
+kemon achen shobai?
+অনেকদিন পর ফেসবুকে এলাম
+Does anyone know a good plumber near here?
+ajke kichui bhalo lagche na
+আমার নানু আজ আমাদের বাসায় এসেছেন
+Cleaning the whole house today, wish me luck
+বৃষ্টি ভেজা বিকেল
+Found this old picture from 2009
+kalke dekha hobe inshallah bondhu ra
+চা খেতে খেতে আড্ডা
+I need a vacation from my own thoughts
+আজ বিদ্যুৎ নেই তিন ঘণ্টা ধরে
+Thanks for all the birthday wishes, you made my day
+ar parchi na ei gorom e
+নতুন বছরের শুভেচ্ছা সবাইকে
+Who else can't sleep?
+amar phone number change hoise, notun ta inbox e nin
+ছোটবেলার বন্ধুদের খুব মনে পড়ে
+Moving to a new neighbourhood next month
+Some days are just slow
+আজকের দিনটা ভালোই কাটলো
+mon ta kharap
+ধন্যবাদ সবাইকে পাশে থাকার জন্য
+Today I learned to say no
+বাবার জন্য সবাই দোয়া করবেন
+It is so quiet here at night
+eid mubarak shobaike
+আম্মুর সাথে ছাদে বসে গল্প
+Be kind, you never know what someone is going through
+জীবন একটাই, হাসিমুখে বাঁচুন
+Traffic was terrible, two hours to get home
+onek din por shei purano jaygay
+মানুষ চেনা বড় দায়
+Nothing much, just us being us
+ছবি: আমি আর আমার ভাই
+New haircut for my son, he hates it
+Lost my wallet on the bus, please call if you find it
+ghumaite jai, shobai bhalo thaiken
+কেউ কি বলতে পারবেন এই জায়গাটা কোথায়?
+My grandmother turns ninety today
+সুখ আসলে ছোট ছোট জিনিসে
+Monday again
+tomake onek din dekhi na
+আজ একা একা হাঁটলাম অনেকক্ষণ
+We planted a tree in front of the house
+Hello from the balcony
+কারও উপর বেশি ভরসা করতে নেই
+Missing the old days
+baba ar ami, 1998
+সবার আগে পরিবার
+Anyone free this weekend?
+আল্লাহ ভরসা, সব ঠিক হয়ে যাবে
+kichu kotha na bolai bhalo
+Finally finished painting the bedroom
+রাত জাগা মানুষেরা কোথায়?
+Please ignore messages from my old account, it was hacked
+আমাদের পাড়ার রাস্তাটা ঠিক হলো অবশেষে
+shobar doa chai
+Sometimes silence is the best answer
+ঘরে ফেরার আনন্দই আলাদা
+Can I get an amen for surviving this week
+The river is flat and wide here and freezes in winter
+দেশটির আয়তন প্রায় দুই লাখ বর্গকিলোমিটার
+The capital has about two million people and lies on the east coast
+ekta kotha bolte chaichilam, pore bolbo
+Cover photo updated
+তুমি পারবে, হাল ছেড়ো না
+Believe in yourself and keep going
+সময় সব বদলে দেয়

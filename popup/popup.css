@@ -1,0 +1,981 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+}
+
+/* Colour means noise. Each part of Facebook has its own hue, and hiding a part
+   drains it, so the popup itself gets calmer. The controls stay neutral. */
+:root {
+  color-scheme: dark;
+  --bg: #141a2b;
+  --raised: #1d2540;
+  --line: #36416a;
+  --text: #eef1fa;
+  --muted: #a3adca;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef1f9;
+  --raised: #ffffff;
+  --line: #c3cbe0;
+  --text: #18203a;
+  --muted: #56617f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Custom properties that use --hue have to be worked out where --hue is set. */
+[style*="--hue"] {
+  --part: oklch(0.77 0.135 var(--hue));
+  --part-soft: oklch(0.77 0.135 var(--hue) / 0.2);
+}
+
+[data-theme="light"] [style*="--hue"] {
+  --part: oklch(0.66 0.16 var(--hue));
+  --part-soft: oklch(0.66 0.16 var(--hue) / 0.17);
+}
+
+/* Small, and the same size every time: only the lists scroll. popup.js makes it
+   shorter when Chrome has less room. */
+body {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  height: 540px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 450 14px/1.35 "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---- Header and tabs ---- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 4px;
+  padding: 8px 10px 6px 14px;
+}
+
+h1 {
+  flex: 1;
+  margin: 0 0 0 3px;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+#power[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.tabs {
+  display: flex;
+  flex: 1 0 100%;
+  margin-right: 4px;
+  padding: 2px;
+  border-radius: 11px;
+  background: var(--raised);
+}
+
+.tabs button {
+  flex: 1 0 0;
+  padding: 4px 6px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.tabs button:hover {
+  color: var(--text);
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--bg);
+  color: var(--text);
+}
+
+#panel-facebook,
+#panel-hide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.views {
+  display: flex;
+  gap: 16px;
+  margin: 0 14px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.views button {
+  margin-bottom: -1px;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.views button:hover {
+  color: var(--text);
+}
+
+.views button[aria-selected="true"] {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* ---- Map ---- */
+
+#map {
+  display: grid;
+  flex: none;
+  grid-template: 12px 1fr / 52px 1fr 52px;
+  gap: 6px 10px;
+  height: 150px;
+  margin: 0 14px;
+  padding: 8px 10px 10px;
+  border-radius: 14px;
+  background: var(--raised);
+}
+
+:where(#map) :is(i, b) {
+  display: block;
+  border-radius: 3px;
+  background: var(--part);
+}
+
+#map [data-part] {
+  cursor: pointer;
+}
+
+/* Room around the small parts, so they are easy to hit. */
+#map i[data-part] {
+  position: relative;
+}
+
+#map i[data-part]::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
+}
+
+.top {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.top .search {
+  width: 52px;
+  height: 10px;
+  margin-right: auto;
+  border-radius: 5px;
+}
+
+.top .tab {
+  width: 18px;
+  height: 10px;
+}
+
+#map :is(.home, .me) {
+  background: var(--line);
+}
+
+.top .me {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  border-radius: 50%;
+}
+
+.left,
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#map .left {
+  align-self: start;
+}
+
+.left i,
+.contacts i {
+  height: 6px;
+}
+
+.left i:nth-child(even),
+.contacts i:nth-child(even) {
+  width: 70%;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stories,
+.tray {
+  display: flex;
+  gap: 5px;
+}
+
+.stories i {
+  flex: 1;
+  height: 21px;
+  border-radius: 5px;
+}
+
+.tray i {
+  flex: 1;
+  height: 13px;
+}
+
+.posts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.post {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--part-soft);
+}
+
+.post b {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.post i {
+  flex: 1;
+  height: 4px;
+}
+
+.post .short {
+  flex: 0.5;
+}
+
+.posts > .post {
+  flex: none;
+}
+
+.posts > .friend {
+  display: grid;
+  grid-template: 8px 6px / 8px 1fr 28px;
+  align-content: center;
+  gap: 0 5px;
+  height: 26px;
+}
+
+.friend .short {
+  display: none;
+}
+
+.friend .chip {
+  width: 28px;
+  height: 7px;
+  border-radius: 4px;
+}
+
+.friend .talk {
+  grid-column: 2 / -1;
+  height: 6px;
+}
+
+.pair {
+  display: flex;
+  gap: 5px;
+}
+
+.pair .post {
+  height: 12px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 9px;
+}
+
+.advert {
+  padding: 5px;
+  border-radius: 5px;
+  background: var(--part-soft);
+}
+
+.advert i {
+  height: 21px;
+}
+
+/* Hidden: the colour drains and only an outline stays, to click it back. */
+#map [data-part],
+#map [data-part] > *,
+.friend {
+  transition:
+    opacity 260ms ease-out,
+    transform 260ms ease-out,
+    background-color 260ms ease-out,
+    box-shadow 260ms ease-out;
+}
+
+#map .quiet {
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+#map .quiet > * {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+/* Pointing at something dims everything else. */
+#map.spotting [data-part]:not(.spot, .spot *, :has(.spot)),
+#map.spotting .friend:not(.spot *, :has(.spot)) {
+  opacity: 0.28;
+}
+
+#map .spot.quiet {
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+
+.off #map [data-part] {
+  cursor: default;
+}
+
+/* Too little room for the map: the switches say the same. */
+.short :is(#map, #caption) {
+  display: none;
+}
+
+.short .views {
+  margin-bottom: 6px;
+}
+
+#caption {
+  flex: none;
+  margin: 5px 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* ---- Lists ---- */
+
+.scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 6px 6px;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+}
+
+#features {
+  border-top: 1px solid var(--raised);
+}
+
+fieldset:disabled,
+.off :is(#panel-topics, #panel-rules, #log) {
+  opacity: 0.45;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line under the map already says this on screen. */
+#features legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 9px;
+}
+
+.row:hover {
+  background: var(--raised);
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--part);
+  transition: background-color 260ms ease-out, box-shadow 260ms ease-out;
+}
+
+.row:has(.switch:checked) .swatch {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.row label {
+  flex: 1;
+  align-self: stretch;
+  align-content: center;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.count,
+.some {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.expand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 5px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.expand:hover {
+  color: var(--text);
+}
+
+.expand svg {
+  width: 18px;
+  transition: transform 160ms ease-out;
+}
+
+.expand[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.children {
+  margin-left: 20px;
+}
+
+.children .row {
+  min-height: 30px;
+}
+
+.children label {
+  font-weight: 450;
+}
+
+.children .swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 21px;
+  margin: 0;
+  border-radius: 11px;
+  background: var(--line);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+
+.switch::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--raised);
+  content: "";
+  transition: transform 160ms ease-out;
+}
+
+.switch:checked {
+  background: var(--text);
+}
+
+.switch:checked::before {
+  background: var(--bg);
+  transform: translateX(15px);
+}
+
+/* ---- Rules and activity ---- */
+
+.scroll section {
+  padding-bottom: 14px;
+}
+
+h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+p.help {
+  margin: 0;
+  padding: 2px 8px 6px;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+input:is([type="text"], [type="time"]),
+select {
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+}
+
+::placeholder {
+  color: var(--muted);
+}
+
+.field {
+  display: flex;
+  gap: 8px;
+  padding: 4px 8px;
+}
+
+.field :is(input, select) {
+  flex: 1;
+  min-width: 0;
+}
+
+.button {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--line);
+  font-weight: 650;
+}
+
+.button:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.link {
+  flex: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 8px;
+}
+
+.chips li {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding-left: 10px;
+  border-radius: 8px;
+  background: var(--raised);
+}
+
+.chips button {
+  width: 28px;
+  height: 30px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.chips button:hover {
+  color: var(--text);
+}
+
+.chips:empty {
+  display: none;
+}
+
+/* Wanted things are solid. Unwanted ones are drained to an outline, like the map. */
+.chips.want li {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.chips.want button,
+.chips.want button:hover {
+  color: inherit;
+}
+
+.chips.avoid li {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.chips .find {
+  display: grid;
+  width: 24px;
+  margin-left: 2px;
+  place-items: center;
+}
+
+.chips .find svg {
+  width: 15px;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: baseline;
+  gap: 1px 10px;
+  padding: 8px;
+  border-radius: 9px;
+}
+
+.entry:hover {
+  background: var(--raised);
+}
+
+.entry > * {
+  min-width: 0;
+}
+
+.entry .who {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry .why,
+.entry .said {
+  grid-column: 2 / -1;
+  font-size: 13px;
+}
+
+.entry .actions {
+  display: flex;
+  grid-column: 2 / -1;
+  gap: 8px;
+  margin-left: -6px;
+}
+
+.entry .said {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#checks li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 8px;
+  font-size: 13.5px;
+}
+
+#checks .missing {
+  font-weight: 700;
+}
+
+/* ---- Footer ---- */
+
+#trouble {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 14px 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: #ffd27a;
+  color: #2a1c00;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+#trouble:empty {
+  display: none;
+}
+
+#trouble button {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #2a1c00;
+  color: #ffe9bd;
+}
+
+#notice {
+  flex: none;
+  margin: 0;
+  padding: 8px 14px 0;
+  font-size: 13.5px;
+}
+
+#notice:empty {
+  display: none;
+}
+
+footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px 10px;
+}
+
+#pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 11px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+#pick svg {
+  width: 18px;
+}
+
+#pick:not(:disabled):hover {
+  opacity: 0.88;
+}
+
+#reset {
+  padding: 8px 4px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#reset:not(:disabled):hover {
+  color: var(--text);
+}
+
+/* ---- Search codes ---- */
+
+#search summary {
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#search summary:hover {
+  color: var(--text);
+}
+
+#search-codes h3 {
+  margin: 10px 8px 2px;
+  font-size: 13px;
+}
+
+#search-codes li {
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  align-items: baseline;
+}
+
+#own-codes li {
+  grid-template-columns: 122px 1fr auto;
+}
+
+.code {
+  padding: 5px 8px;
+  border-radius: 6px;
+  font: 600 12.5px/1.3 ui-monospace, monospace;
+  text-align: left;
+}
+
+.code:hover {
+  background: var(--raised);
+}
+
+#search {
+  padding-bottom: 8px;
+}
+
+.idea {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.idea:hover {
+  background: var(--raised);
+}
+
+/* ---- Checking link ---- */
+
+#panel-follow {
+  padding-bottom: 16px;
+}
+
+.problem {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Stays in place when empty, so screen readers notice a new message. */
+.problem:empty {
+  padding: 0;
+}
+
+#follow-open {
+  margin-left: 2px;
+  text-align: left;
+}
+
+.open {
+  text-align: left;
+}
+
+.open[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.count.new {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Facebook's embed is always light. */
+#follow-posts iframe {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+#follow-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  padding: 0 2px 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    transition: none !important;
+  }
+}

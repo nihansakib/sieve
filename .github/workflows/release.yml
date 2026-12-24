@@ -1,0 +1,33 @@
+name: Release
+
+# Push a tag like v9.2.1, the same as "version" in manifest.json.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag against manifest.json
+        run: |
+          version=$(jq -r .version manifest.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match version $version in manifest.json"
+            exit 1
+          fi
+      - name: Pack the extension
+        run: zip -r -X "scrolluma-${GITHUB_REF_NAME#v}.zip" manifest.json background.js LICENSE ai content follow icons popup shared -x "*.DS_Store"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "scrolluma-${GITHUB_REF_NAME#v}.zip" \
+            --title "Scrolluma ${GITHUB_REF_NAME#v}" --generate-notes
