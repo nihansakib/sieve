@@ -2,6 +2,12 @@
 
 What changed in each version of Sieve. It was called Scrolluma before version 10, and Nirob before version 9. The newest is first. A release on GitHub takes its notes from here.
 
+## 10.0.1 (2026-12-24)
+
+### Changed
+
+- A new logo: a gold shield with the sieve's bars, on midnight blue.
+
 ## 10.0.0 (2026-12-24)
 
 ### Changed

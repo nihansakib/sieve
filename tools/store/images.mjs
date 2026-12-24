@@ -115,13 +115,14 @@ async function compose(shots) {
     @font-face { font-family: "Schibsted Grotesk"; src: url(${font}) format("woff2"); font-weight: 400 900; }
     * { box-sizing: border-box; }
     body { margin: 0; overflow: hidden; color: #fff; font-family: "Schibsted Grotesk", sans-serif;
-      background: radial-gradient(circle at 88% 8%, rgb(255 154 92 / 0.3), transparent 34%),
-        linear-gradient(135deg, #6e2246, #22101d 70%); }
+      background: radial-gradient(circle at 88% 8%, rgb(243 200 112 / 0.13), transparent 34%),
+        radial-gradient(circle at 12% 100%, rgb(243 200 112 / 0.08), transparent 40%),
+        linear-gradient(135deg, #262d55, #0b0e21 70%); }
     .frame { display: flex; align-items: center; height: 100vh; }
     .text { flex: 1; }
     .brand { display: flex; align-items: center; gap: 0.5em; font-weight: 700; }
     h1 { margin: 0; font-weight: 800; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
-    p { margin: 0; color: #f4dbe3; line-height: 1.4; text-wrap: pretty; }
+    p { margin: 0; color: #d9dcf0; line-height: 1.4; text-wrap: pretty; }
     .shot { flex: none; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.1); }
     .shot img { display: block; width: 100%; }`;
   const render = async (path, width, height, body) => {

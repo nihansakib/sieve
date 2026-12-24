@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sieve for Facebook",
   "short_name": "Sieve",
-  "version": "10.0.0",
+  "version": "10.0.1",
   "description": "Block Facebook ads and hide the parts you don't want to see: feed, stories, reels, Meta AI and more.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "contextMenus", "scripting", "offscreen"],

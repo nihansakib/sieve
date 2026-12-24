@@ -1,13 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <title>Sieve</title>
   <defs>
-    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset="1" stop-color="#d93a6a"/></linearGradient>
+    <radialGradient id="night" cx=".5" cy=".44" r=".78"><stop offset="0" stop-color="#2a3369"/><stop offset=".55" stop-color="#111533"/><stop offset="1" stop-color="#06071a"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".48" r=".4"><stop offset="0" stop-color="#f3c870" stop-opacity=".26"/><stop offset="1" stop-color="#f3c870" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fade" cx=".5" cy=".48" r=".5"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="raysFade"><rect width="128" height="128" fill="url(#fade)"/></mask>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="38" y1="24" x2="90" y2="102"><stop offset="0" stop-color="#fff3cc"/><stop offset=".42" stop-color="#f2c76c"/><stop offset="1" stop-color="#b97a22"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d58b" stop-opacity=".5"/><stop offset=".5" stop-color="#f6d58b" stop-opacity=".08"/><stop offset="1" stop-color="#f6d58b" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity=".55"/></filter>
   </defs>
-  <rect width="128" height="128" rx="28" fill="url(#warm)"/>
-  <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round">
-    <path d="M28 38h72"/>
-    <path d="M41 59h46"/>
-    <path d="M54 80h20"/>
+  <rect width="128" height="128" rx="28" fill="url(#night)"/>
+  <g mask="url(#raysFade)" fill="#f3c870" fill-opacity=".07"><path d="M64 62L155.8 56.5L155.8 67.5Z"/><path d="M64 62L154.8 77.1L152.3 87.8Z"/><path d="M64 62L149.1 96.9L144.3 106.8Z"/><path d="M64 62L139.2 114.9L132.4 123.6Z"/><path d="M64 62L125.6 130.4L116.9 137.2Z"/><path d="M64 62L108.8 142.3L98.9 147.1Z"/><path d="M64 62L89.8 150.3L79.1 152.8Z"/><path d="M64 62L69.5 153.8L58.5 153.8Z"/><path d="M64 62L48.9 152.8L38.2 150.3Z"/><path d="M64 62L29.1 147.1L19.2 142.3Z"/><path d="M64 62L11.1 137.2L2.4 130.4Z"/><path d="M64 62L-4.4 123.6L-11.2 114.9Z"/><path d="M64 62L-16.3 106.8L-21.1 96.9Z"/><path d="M64 62L-24.3 87.8L-26.8 77.1Z"/><path d="M64 62L-27.8 67.5L-27.8 56.5Z"/><path d="M64 62L-26.8 46.9L-24.3 36.2Z"/><path d="M64 62L-21.1 27.1L-16.3 17.2Z"/><path d="M64 62L-11.2 9.1L-4.4 0.4Z"/><path d="M64 62L2.4 -6.4L11.1 -13.2Z"/><path d="M64 62L19.2 -18.3L29.1 -23.1Z"/><path d="M64 62L38.2 -26.3L48.9 -28.8Z"/><path d="M64 62L58.5 -29.8L69.5 -29.8Z"/><path d="M64 62L79.1 -28.8L89.8 -26.3Z"/><path d="M64 62L98.9 -23.1L108.8 -18.3Z"/><path d="M64 62L116.9 -13.2L125.6 -6.4Z"/><path d="M64 62L132.4 0.4L139.2 9.1Z"/><path d="M64 62L144.3 17.2L149.1 27.1Z"/><path d="M64 62L152.3 36.2L154.8 46.9Z"/></g>
+  <rect width="128" height="128" rx="28" fill="url(#glow)"/>
+  <rect width="128" height="128" rx="28" fill="url(#sheen)"/>
+  <rect x="6.5" y="6.5" width="115" height="115" rx="22" fill="none" stroke="url(#edge)" stroke-width=".9"/>
+  <g filter="url(#lift)">
+    <path d="M64 24L95 35V61C95 81 82 95 64 103C46 95 33 81 33 61V35Z" fill="url(#gold)"/>
+    <path d="M64 24L95 35V61C95 81 82 95 64 103Z" fill="#5a3500" fill-opacity=".14"/>
   </g>
-  <circle cx="64" cy="101" r="7" fill="#fff3d6"/>
+  <path d="M64 27.8L91.5 37.6V61C91.5 78.9 80 91.6 64 99" fill="none" stroke="#fff6d8" stroke-opacity=".38" stroke-width="1"/>
+  <g stroke="#11153a" stroke-width="7" stroke-linecap="round"><path d="M48.5 51h31"/><path d="M54.5 64.5h19"/></g>
+  <circle cx="64" cy="78.5" r="4.6" fill="#11153a"/>
 </svg>

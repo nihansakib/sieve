@@ -1,4 +1,4 @@
-<p align="center"><img src="icons/logo.svg" width="96" alt=""></p>
+<p align="center"><img src="icons/logo.png" width="64" alt=""></p>
 
 <h1 align="center">Sieve for Facebook</h1>
 
