@@ -44,4 +44,4 @@ What Facebook and Google do with those visits is covered by their own privacy po
 
 ## Changes and questions
 
-If this policy changes, the new version is published here with a new date, and the change is listed in the [changelog](CHANGELOG.md). Questions are welcome as an [issue on GitHub](https://github.com/nihansakib/scrolluma/issues).
+If this policy changes, the new version is published here with a new date, and the change is listed in the [changelog](CHANGELOG.md). Questions are welcome as an [issue on GitHub](https://github.com/nihansakib/sieve/issues).

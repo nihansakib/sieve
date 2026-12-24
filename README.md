@@ -5,8 +5,8 @@
 <p align="center">Block Facebook ads and hide the parts you don't want to see: feed, stories, reels, Meta AI and more.</p>
 
 <p align="center">
-  <a href="https://github.com/nihansakib/scrolluma/actions/workflows/test.yml"><img src="https://github.com/nihansakib/scrolluma/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
-  <a href="https://github.com/nihansakib/scrolluma/releases/latest"><img src="https://img.shields.io/github/v/release/nihansakib/scrolluma" alt="Latest release"></a>
+  <a href="https://github.com/nihansakib/sieve/actions/workflows/test.yml"><img src="https://github.com/nihansakib/sieve/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/nihansakib/sieve/releases/latest"><img src="https://img.shields.io/github/v/release/nihansakib/sieve" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
@@ -32,7 +32,7 @@ Sieve is a Chrome extension for Facebook on the web. It hides what you switch of
 
 ## Install
 
-1. Download `sieve-<version>.zip` from the [latest release](https://github.com/nihansakib/scrolluma/releases/latest) and unzip it.
+1. Download `sieve-<version>.zip` from the [latest release](https://github.com/nihansakib/sieve/releases/latest) and unzip it.
 2. Open `chrome://extensions` in Chrome, Edge, Brave or Opera.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the unzipped folder.
@@ -64,7 +64,7 @@ The permissions it asks for:
 
 ## If something stops working
 
-Facebook changes its pages now and then. Sieve checks by itself whether it can still read them, and shows a red **!** on its icon when it can't. Open the popup, go to **Activity → Run check-up → Copy report**, and [open an issue](https://github.com/nihansakib/scrolluma/issues/new/choose) with the report. It holds no names and no post text. A security problem goes through [private reporting](SECURITY.md) instead.
+Facebook changes its pages now and then. Sieve checks by itself whether it can still read them, and shows a red **!** on its icon when it can't. Open the popup, go to **Activity → Run check-up → Copy report**, and [open an issue](https://github.com/nihansakib/sieve/issues/new/choose) with the report. It holds no names and no post text. A security problem goes through [private reporting](SECURITY.md) instead.
 
 ## Development
 

@@ -5,7 +5,7 @@ Everything the Chrome Web Store asks for, ready to copy. The pictures are in [do
 ## Before the first upload
 
 1. Sign in at the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) with the Google account that should own Sieve, and pay the one-time registration fee.
-2. Download `sieve-<version>.zip` from the [latest release](https://github.com/nihansakib/scrolluma/releases/latest). Upload it as it is: don't unzip it.
+2. Download `sieve-<version>.zip` from the [latest release](https://github.com/nihansakib/sieve/releases/latest). Upload it as it is: don't unzip it.
 
 ## Store listing
 
@@ -46,7 +46,7 @@ See what was hidden and why, and bring anything back with one click. A check-up 
 PRIVATE BY DESIGN
 No server, no account, no analytics. Nothing you see on Facebook leaves your browser.
 
-Sieve is not made by or connected with Meta or Facebook. It is open source: https://github.com/nihansakib/scrolluma
+Sieve is not made by or connected with Meta or Facebook. It is open source: https://github.com/nihansakib/sieve
 ```
 
 **Pictures:**
@@ -58,9 +58,9 @@ Sieve is not made by or connected with Meta or Facebook. It is open source: http
 | Marquee promo tile (1400 × 560) | `docs/store/marquee.png` |
 | Store icon (128 × 128) | `icons/icon-128.png` |
 
-**Official URL / homepage:** https://github.com/nihansakib/scrolluma
+**Official URL / homepage:** https://github.com/nihansakib/sieve
 
-**Support URL:** https://github.com/nihansakib/scrolluma/issues
+**Support URL:** https://github.com/nihansakib/sieve/issues
 
 ## Privacy practices
 
@@ -84,7 +84,7 @@ Sieve changes how Facebook looks to the user: it blocks Facebook ads and hides t
 
 **Data usage:** Sieve doesn't collect or send any user data: it reads Facebook pages inside the browser and keeps settings in browser storage. Leave every data type unticked, and tick the three statements at the end.
 
-**Privacy policy URL:** https://github.com/nihansakib/scrolluma/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/nihansakib/sieve/blob/main/PRIVACY.md
 
 ## Updating
 
