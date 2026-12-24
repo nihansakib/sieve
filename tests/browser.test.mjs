@@ -1238,6 +1238,14 @@ async function popupLooks(context) {
   check("bundled font loads", await p.evaluate(() => [...document.fonts].every((f) => f.status === "loaded")));
   await shot("default");
   await fits("hide view");
+  // The tests stay off the internet, so the request is what is checked.
+  const asked = context.waitForEvent("request", (request) => request.isNavigationRequest() && request.url().includes("nihansakib"));
+  const opened = context.waitForEvent("page");
+  await p.getByRole("link", { name: "by Nihan Sakib" }).click();
+  same("the maker's name opens their website", (await asked).url(), "https://nihansakib.com/");
+  const site = await opened;
+  check("in a tab of its own", site !== p);
+  await site.close();
 
   await p.getByRole("button", { name: "Options for Meta AI" }).click();
   await sw("Hide Meta AI").click();

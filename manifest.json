@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Scrolluma for Facebook",
   "short_name": "Scrolluma",
-  "version": "9.2.1",
+  "version": "9.2.2",
   "description": "Block Facebook ads and hide the parts you don't want to see: feed, stories, reels, Meta AI and more.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "contextMenus", "scripting", "offscreen"],

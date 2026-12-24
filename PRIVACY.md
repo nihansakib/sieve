@@ -28,6 +28,7 @@ Scrolluma only opens a page when you ask it to:
 
 - Facebook pages, for example when you paste a link in Checking link or search Facebook from the popup or the address bar. Scrolluma shows a public page's posts with Facebook's own page plugin, which Facebook serves as it does on any website.
 - A Google search, only for searches that Facebook itself can't do, such as posts from a range of dates.
+- nihansakib.com, the maker's website, when you click "by Nihan Sakib" in the popup.
 
 What Facebook and Google do with those visits is covered by their own privacy policies.
 

@@ -2,6 +2,12 @@
 
 What changed in each version of Scrolluma. The newest is first. A release on GitHub takes its notes from here.
 
+## 9.2.2 (2026-12-24)
+
+### Added
+
+- "by Nihan Sakib" next to the name at the top of the popup. Clicking it opens nihansakib.com.
+
 ## 9.2.1 (2026-12-24)
 
 ### Fixed
