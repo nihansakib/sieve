@@ -1,7 +1,7 @@
-"""Builds the files in ai/ that let Scrolluma understand posts.
+"""Builds the files in ai/ that let Sieve understand posts.
 
 It takes the open model multilingual-e5-small (MIT licence), removes the words of
-languages Scrolluma doesn't read, stores its weights in 4 bits, and trains a small
+languages Sieve doesn't read, stores its weights in 4 bits, and trains a small
 topic classifier on top with posts.txt and the word lists in content/topics.js.
 
     pip install numpy scipy scikit-learn onnx onnxruntime "tokenizers<0.23"
@@ -38,7 +38,7 @@ STRENGTH = 3  # How closely the classifier follows its examples.
 MAX_WORD_SCORE = 4  # The same limit as in content/topics.js.
 
 
-# ---- The model, without the languages Scrolluma doesn't read ----------------------
+# ---- The model, without the languages Sieve doesn't read ----------------------
 
 def download(folder):
     folder.mkdir(parents=True, exist_ok=True)
@@ -206,7 +206,7 @@ def ask_word_engine(texts):
     script = """
       import { readFileSync } from "node:fs";
       for (const file of ["shared/features.js", "content/words.js", "content/topics.js"]) (0, eval)(readFileSync(file, "utf8"));
-      const { createClassifier, seeds } = SCROLLUMA.topicEngine;
+      const { createClassifier, seeds } = SIEVE.topicEngine;
       const classify = createClassifier({ strictness: "eager" });
       const scores = JSON.parse(readFileSync(0, "utf8")).map((text) =>
         Object.fromEntries(classify([{ text }]).map(({ id, score }) => [id, score])));

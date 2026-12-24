@@ -1,8 +1,8 @@
 // Works out what a post is about, on this computer, in English, Bangla and
 // Banglish. Each topic has sure words (one is enough) and hints (it takes two).
 // words.js handles endings and spelling, so one script is often enough.
-SCROLLUMA.topicEngine = (() => {
-  const { createIndex, split } = SCROLLUMA.words;
+SIEVE.topicEngine = (() => {
+  const { createIndex, split } = SIEVE.words;
 
   const LEXICON = {
     cricket: {
@@ -148,7 +148,7 @@ SCROLLUMA.topicEngine = (() => {
 
   // `fields` are the parts of a post: [{ text, sureOnly }]. The classifier
   // returns the topics it found, best first: [{ id, score, seed, words, clues }].
-  // Building the index takes most of the time Scrolluma needs when Facebook opens,
+  // Building the index takes most of the time Sieve needs when Facebook opens,
   // so it waits until a post is read, and classifiers with the same words share it.
   let index = { key: null, find: null };
 

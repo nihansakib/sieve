@@ -1,7 +1,7 @@
 // Muted words. Matches a word with its usual endings, and across scripts by
 // sound: "cricket" also finds "ক্রিকেট" and "ক্রিকেটের", and "নির্বাচন" also
 // finds "nirbachon".
-SCROLLUMA.words = (() => {
+SIEVE.words = (() => {
   const clean = (text) =>
     (text ?? "").normalize("NFC").toLowerCase().replace(/[\u200b-\u200f\u00ad'’]/g, "");
   const split = (text) => clean(text).match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];

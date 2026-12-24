@@ -4,8 +4,8 @@
 // Facebook's scripts, because that is where the data is: every answer passes through
 // JSON.parse, and fetched ones through XMLHttpRequest first. It keeps nothing, sends
 // nothing anywhere, and talks to content.js through two events on the document:
-//   scrolluma:ads        content.js says which ad switches are on, as "sponsored video-ads ..."
-//   scrolluma:ads-found  this file says what it took out, as JSON
+//   sieve:ads        content.js says which ad switches are on, as "sponsored video-ads ..."
+//   sieve:ads-found  this file says what it took out, as JSON
 // Until content.js has said anything, every ad switch counts as on, as it is by default.
 //
 // How Facebook marks an ad in its data (seen live October to December 2026, as tracked by
@@ -28,8 +28,10 @@
 // JSON.parse from a new blank frame, so those frames get the same hooks. Its switches come
 // in <script id="envjson">, and the ones the filter list names are taken out.
 (() => {
-  const KEY = Symbol.for("scrolluma.ads");
-  if (window[KEY]) return; // Already here, from before an update.
+  // Already here, from before an update. Until version 10 that copy went by the old
+  // name, Scrolluma, and content.js still talks to it under that name.
+  const KEY = Symbol.for("sieve.ads");
+  if (window[KEY] || window[Symbol.for("scrolluma.ads")]) return;
   Object.defineProperty(window, KEY, { value: true });
 
   const KINDS = ["sponsored", "sidebar-ads", "video-ads", "market-ads", "search-ads"];
@@ -69,10 +71,10 @@
   const nativeStringify = JSON.stringify;
 
   let on = new Set(KINDS);
-  doc.addEventListener("scrolluma:ads", (event) => {
+  doc.addEventListener("sieve:ads", (event) => {
     if (typeof event.detail !== "string") return;
     on = new Set(event.detail.split(" ").filter((kind) => KINDS.includes(kind)));
-    dispatch.call(doc, new MainEvent("scrolluma:ads-here")); // So the report can say it runs.
+    dispatch.call(doc, new MainEvent("sieve:ads-here")); // So the report can say it runs.
   });
 
   const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -179,7 +181,7 @@
 
   // ---- Cleaning one document -------------------------------------------------
 
-  // Who placed a story and the start of its text, for Scrolluma's list of what it hid.
+  // Who placed a story and the start of its text, for Sieve's list of what it hid.
   function describe(node) {
     let name = "";
     let text = "";
@@ -361,7 +363,7 @@
     flushTimer = 0;
     const detail = nativeStringify({ ...pending, page: where.pathname });
     pending = { removed: [], drawn: [], paused: [] };
-    dispatch.call(doc, new MainEvent("scrolluma:ads-found", { detail }));
+    dispatch.call(doc, new MainEvent("sieve:ads-found", { detail }));
   }
 
   function tidy(value, text, fetched, query) {

@@ -80,7 +80,7 @@ function embed(href) {
 const WITH_DEFAULTS = ["toggles", "adBlocker"];
 
 async function withBrowser(suite) {
-  const profile = await mkdtemp(join(tmpdir(), "scrolluma-"));
+  const profile = await mkdtemp(join(tmpdir(), "sieve-"));
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chromium", headless: true, viewport: { width: 340, height: 540 },
     // The resolver rule keeps every request off the real internet, also those of
@@ -109,11 +109,11 @@ async function withBrowser(suite) {
       ? route.fulfill({ contentType: "text/html; charset=utf-8", body: PAGES[url.searchParams.get("page") ?? "normal"] })
       : route.abort();
   });
-  // The ad blocker is on from the start. Most suites were written for a Scrolluma that
+  // The ad blocker is on from the start. Most suites were written for a Sieve that
   // hides nothing until asked, so they start with every switch off.
   if (!WITH_DEFAULTS.includes(suite.name)) {
     const worker = await getWorker(context);
-    await worker.evaluate(() => chrome.storage.sync.set({ settings: { ...SCROLLUMA.defaults, on: {} } }));
+    await worker.evaluate(() => chrome.storage.sync.set({ settings: { ...SIEVE.defaults, on: {} } }));
   }
   const errors = [];
   context.on("weberror", (e) => errors.push(String(e.error())));
@@ -146,7 +146,7 @@ async function openFacebook(context, page = "normal") {
   const fb = await context.newPage();
   await fb.setViewportSize({ width: 1200, height: 900 });
   await fb.goto(`${HOME}?page=${page}`);
-  await fb.waitForFunction(() => document.documentElement.dataset.scrolluma !== undefined);
+  await fb.waitForFunction(() => document.documentElement.dataset.sieve !== undefined);
   return fb;
 }
 
@@ -185,9 +185,9 @@ const readLocal = (popup, key) => popup.evaluate(async (key) => (await chrome.st
 async function set(popup, fb, on, enabled = true) {
   const want = await popup.evaluate(async (settings) => {
     await chrome.storage.sync.set({ settings });
-    return SCROLLUMA.activeIds(settings).join(" ");
+    return SIEVE.activeIds(settings).join(" ");
   }, { enabled, on });
-  await fb.waitForFunction((w) => document.documentElement.dataset.scrolluma === w, want);
+  await fb.waitForFunction((w) => document.documentElement.dataset.sieve === w, want);
 }
 
 const addPost = (fb, position, name, author, body) =>
@@ -213,7 +213,7 @@ async function pointAt(fb, name) {
   return at;
 }
 
-// Presses a button in Scrolluma's message on the page (its shadow root is closed).
+// Presses a button in Sieve's message on the page (its shadow root is closed).
 const all = (n) => [n, ...(n.children ?? []).flatMap(all), ...(n.shadowRoots ?? []).flatMap(all)];
 async function nodesIn(cdp, layer) {
   const { root } = await cdp.send("DOM.getDocument", { depth: -1, pierce: true });
@@ -221,14 +221,14 @@ async function nodesIn(cdp, layer) {
   return host ? all(host) : [];
 }
 const PARTS = new Set(["All posts", "Tagged photos", "Photos", "Reels", "About"]);
-const timelineText = async (cdp) => (await nodesIn(cdp, "SCROLLUMA-TIMELINE")).map((n) => n.nodeValue).filter(Boolean).join(" ");
+const timelineText = async (cdp) => (await nodesIn(cdp, "SIEVE-TIMELINE")).map((n) => n.nodeValue).filter(Boolean).join(" ");
 
 async function buttonsIn(cdp, layer) {
   return (await nodesIn(cdp, layer)).filter((n) => n.nodeName === "BUTTON")
     .map((n) => ({ nodeId: n.nodeId, id: n.backendNodeId, label: all(n).map((part) => part.nodeValue).filter(Boolean).join(" ") }));
 }
 
-async function pressToastButton(context, fb, label, layer = "SCROLLUMA-LAYER") {
+async function pressToastButton(context, fb, label, layer = "SIEVE-LAYER") {
   const cdp = await context.newCDPSession(fb);
   const buttons = await buttonsIn(cdp, layer);
   const button = label ? buttons.find((n) => n.label === label) : buttons[0];
@@ -286,7 +286,7 @@ async function toggles(context) {
   const fb = await openFacebook(context);
   await becomes(fb, "only ads are hidden by default", EXPECT.ads);
 
-  const ids = await popup.evaluate(() => SCROLLUMA.features.flatMap((f) => [f.id, ...(f.children ?? []).map((c) => c.id)]));
+  const ids = await popup.evaluate(() => SIEVE.features.flatMap((f) => [f.id, ...(f.children ?? []).map((c) => c.id)]));
   same("every toggle has an expectation", [...ids].sort(), Object.keys(EXPECT).sort());
 
   await set(popup, fb, { sponsored: true });
@@ -312,7 +312,7 @@ async function toggles(context) {
 
   await set(popup, fb, { "left-sidebar": true, "home-feed": true });
   await fb.evaluate(() => { history.pushState({}, "", "/groups/1"); document.body.append(document.createElement("i")); });
-  await fb.waitForFunction(() => document.documentElement.dataset.scrollumaPage === "other");
+  await fb.waitForFunction(() => document.documentElement.dataset.sievePage === "other");
   same("other pages keep menu and posts", await hidden(fb), []);
 }
 
@@ -402,7 +402,7 @@ async function pointAndHide(context) {
     const [tab] = await chrome.tabs.query({ url: "https://www.facebook.com/*" });
     await startPicker(tab, true);
   });
-  await fb.locator("scrolluma-layer").waitFor({ state: "attached" });
+  await fb.locator("sieve-layer").waitFor({ state: "attached" });
   await fb.mouse.click(...at);
   await becomes(fb, "right-click hides only that menu item", ["side-birthday", "left-friends"]);
   await fb.goto(`${HOME}?page=redesigned`);
@@ -414,14 +414,14 @@ async function pointAndHide(context) {
   await start();
   await fb.mouse.move(...(await pointAt(fb, "plea")));
   await fb.keyboard.press("Escape");
-  same("escape closes the picker", await fb.locator("scrolluma-layer").count(), 0);
+  same("escape closes the picker", await fb.locator("sieve-layer").count(), 0);
   same("escape adds nothing", (await picks()).length, 3);
 
   await popup.bringToFront();
   await popup.getByRole("tab", { name: "Rules" }).click();
   await popup.getByRole("button", { name: "Show Birthdays again" }).click();
   await becomes(fb, "popup removes a pick", ["left-friends", "friend-like"]);
-  await popup.getByRole("button", { name: "Scrolluma on or off" }).click();
+  await popup.getByRole("button", { name: "Sieve on or off" }).click();
   await becomes(fb, "power off suspends picks", []);
 }
 
@@ -468,12 +468,12 @@ async function rules(context) {
   await addPost(fb, 44, "sure-ad", "Shop Z", '<a href="/ads/about/">i</a>');
   await becomes(fb, "it learned: weak clues stay visible, real ads still go", [...EXPECT.sponsored, "sure-ad"]);
   await popup.getByRole("button", { name: "Clear" }).click();
-  await popup.getByText("Posts Scrolluma hides show up here").waitFor();
+  await popup.getByText("Posts Sieve hides show up here").waitFor();
   await set(popup, fb, {});
   await fb.reload();
 
   // Daily limit.
-  const usage = (value) => popup.evaluate(async (value) => chrome.storage.local.set({ usage: { day: SCROLLUMA.today(), extra: 0, ...value } }), value);
+  const usage = (value) => popup.evaluate(async (value) => chrome.storage.local.set({ usage: { day: SIEVE.today(), extra: 0, ...value } }), value);
   await view("Rules");
   await popup.getByLabel("Daily limit").selectOption("10");
   await fb.bringToFront();
@@ -499,7 +499,7 @@ async function rules(context) {
   await popup.getByRole("switch", { name: "Quiet hours" }).click();
   await becomes(fb, "and open outside them", []);
   same("quiet hours run past midnight", await popup.evaluate(() => {
-    const at = (time) => SCROLLUMA.feedPause({ ...SCROLLUMA.defaults, hours: { on: true, from: "22:00", to: "06:00" } }, null, new Date(`2026-01-05T${time}:00`));
+    const at = (time) => SIEVE.feedPause({ ...SIEVE.defaults, hours: { on: true, from: "22:00", to: "06:00" } }, null, new Date(`2026-01-05T${time}:00`));
     return ["21:59", "22:00", "03:00", "06:00"].map(at);
   }), [null, "hours", "hours", null]);
 }
@@ -633,7 +633,7 @@ async function ai(context) {
   await say(31, "dinner", "Tried the new ramen place in Banani, the broth is unreal");
   await becomes(fb, "the AI understands a post without known words", ["vote-latin", "march"]);
   await eventually("and shows the others", () => fb.evaluate(() =>
-    document.querySelectorAll('[data-scrolluma-mark~="thinking"]').length), (n) => n === 0);
+    document.querySelectorAll('[data-sieve-mark~="thinking"]').length), (n) => n === 0);
   same("one copy of the model is enough", await pages(), 1);
   await eventually("the popup says it works", () => popup.locator("#ai-state").textContent(), (text) => /posts read today/.test(text));
 
@@ -665,7 +665,7 @@ async function ai(context) {
   const at = await pointAt(fb, "noodles");
   await fb.mouse.move(...at);
   await fb.mouse.click(...at);
-  await fb.waitForFunction(() => document.querySelector("scrolluma-layer"));
+  await fb.waitForFunction(() => document.querySelector("sieve-layer"));
   await eventually("the offer names the topic", async () => {
     try { await pressToastButton(context, fb, "Hide all Food and cooking"); return true; } catch (error) { return String(error); }
   }, (value) => value === true);
@@ -687,7 +687,7 @@ async function ai(context) {
   await say(50, "march-again", "Crowds marched again, demanding that the government step down");
   await becomes(fb, "known words still work when the AI fails", ["vote-latin"]);
   await eventually("no post waits for an AI that fails", () => fb.evaluate(() =>
-    document.querySelectorAll('[data-scrolluma-mark~="thinking"]').length), (n) => n === 0);
+    document.querySelectorAll('[data-sieve-mark~="thinking"]').length), (n) => n === 0);
   await view("Topics");
   await eventually("the popup says why", () => popup.locator("#ai-state").textContent(), (text) => text.includes("Reason: out of memory"));
   await popup.getByRole("switch", { name: "Read posts with AI" }).click();
@@ -728,15 +728,15 @@ async function follow(context) {
   const badge = () => popup.evaluate(() => chrome.action.getBadgeText({}));
   // Whose posts the home feed shows, or null for the user's own.
   const inFeed = async () => {
-    const isReady = (await nodesIn(cdp, "SCROLLUMA-FOLLOW")).some((n) => n.nodeName === "IFRAME" && n.attributes.includes("own ready"));
+    const isReady = (await nodesIn(cdp, "SIEVE-FOLLOW")).some((n) => n.nodeName === "IFRAME" && n.attributes.includes("own ready"));
     const frame = fb.frames().find((item) => item.parentFrame() && !/plugins/.test(item.url()));
     return isReady && frame ? new URL(frame.url()).pathname.toLowerCase() : null;
   };
-  const choose = (label) => pressToastButton(context, fb, label, "SCROLLUMA-FOLLOW");
-  const panelPlace = () => fb.evaluate(() => document.querySelector("scrolluma-follow")?.nextElementSibling?.id ?? null);
+  const choose = (label) => pressToastButton(context, fb, label, "SIEVE-FOLLOW");
+  const panelPlace = () => fb.evaluate(() => document.querySelector("sieve-follow")?.nextElementSibling?.id ?? null);
   const avoid = (topics) => popup.evaluate(async (avoid) => {
     const { settings } = await chrome.storage.sync.get("settings");
-    await chrome.storage.sync.set({ settings: { ...SCROLLUMA.defaults, ...settings, ai: false, topics: { ...SCROLLUMA.defaults.topics, avoid } } });
+    await chrome.storage.sync.set({ settings: { ...SIEVE.defaults, ...settings, ai: false, topics: { ...SIEVE.defaults.topics, avoid } } });
   }, topics);
 
   // Pasting links.
@@ -762,8 +762,8 @@ async function follow(context) {
   check("the popup closes", await isClosed());
   same("the home feed is in front, without new tabs", await tabs(`${HOME}*`), [true]);
   await eventually("the panel is right above the feed", panelPlace, (id) => id === "feed");
-  await eventually("and scrolled to", () => fb.evaluate(() => Math.round(document.querySelector("scrolluma-follow").getBoundingClientRect().top)), (top) => top === 72);
-  const panelButtons = async () => (await buttonsIn(cdp, "SCROLLUMA-FOLLOW")).filter(({ label }) => !PARTS.has(label));
+  await eventually("and scrolled to", () => fb.evaluate(() => Math.round(document.querySelector("sieve-follow").getBoundingClientRect().top)), (top) => top === 72);
+  const panelButtons = async () => (await buttonsIn(cdp, "SIEVE-FOLLOW")).filter(({ label }) => !PARTS.has(label));
   await eventually("with their posts", inFeed, (path) => path === "/nasa");
   await becomes(fb, "in place of the user's own", EXPECT["home-feed"]);
   await choose("My feed");
@@ -841,7 +841,7 @@ async function follow(context) {
   same("and the panel stays", await panelPlace(), "feed");
   await popup.evaluate(async () => {
     const { settings } = await chrome.storage.sync.get("settings");
-    await chrome.storage.sync.set({ settings: { ...settings, on: {}, topics: SCROLLUMA.defaults.topics } });
+    await chrome.storage.sync.set({ settings: { ...settings, on: {}, topics: SIEVE.defaults.topics } });
   });
   await popup.getByRole("switch", { name: "Show them in place of my feed" }).click();
   await eventually("the panel can be turned off", panelPlace, (id) => id === null);
@@ -859,7 +859,7 @@ async function numbered(context) {
   const popup = await openPopup(context);
   const fb = await openFacebook(context);
   const cdp = await context.newCDPSession(fb);
-  const nodes = () => nodesIn(cdp, "SCROLLUMA-FOLLOW");
+  const nodes = () => nodesIn(cdp, "SIEVE-FOLLOW");
   const panel = async () => (await nodes()).map((n) => n.nodeValue).filter(Boolean).join(" ");
   const isShown = async () => (await nodes()).some((n) => n.nodeName === "IFRAME" && n.attributes.includes("own ready"));
   const own = () => fb.frames().find((item) => item.parentFrame() && /^\/(p|karim)\//.test(new URL(item.url()).pathname));
@@ -874,7 +874,7 @@ async function numbered(context) {
   await eventually("a numbered profile opens in the feed", text, (words) => /Post number 1/.test(words || ""));
   const known = async () => (await readLocal(popup, "follows")).find(({ key }) => key.endsWith("42"));
   await eventually("and the feed knows it by its name as well", known, (page) => page.name === "Karim Ali" && page.aliases.includes("/karim"));
-  await pressToastButton(context, fb, "Photos", "SCROLLUMA-FOLLOW");
+  await pressToastButton(context, fb, "Photos", "SIEVE-FOLLOW");
   await eventually("its photos open too", text, (words) => /This is photos/.test(words || ""));
 
   const opened = context.waitForEvent("page");
@@ -891,7 +891,7 @@ async function numbered(context) {
   await becomes(tab, "also under the address with a name and a number", ["cover", "intro"]);
   await fb.bringToFront();
   const count = context.pages().length;
-  await pressToastButton(context, fb, "Photos", "SCROLLUMA-FOLLOW");
+  await pressToastButton(context, fb, "Photos", "SIEVE-FOLLOW");
   await fb.waitForTimeout(700);
   same("but clicking around in the panel opens no more tabs", context.pages().length, count);
 }
@@ -902,15 +902,15 @@ async function ownPage(context) {
   const fb = await openFacebook(context);
   const cdp = await context.newCDPSession(fb);
   const page = async (key) => (await readLocal(popup, "follows"))?.find((item) => item.key === key);
-  const panel = async () => (await nodesIn(cdp, "SCROLLUMA-FOLLOW")).map((n) => n.nodeValue).filter(Boolean).join(" ");
-  const press = (label) => pressToastButton(context, fb, label, "SCROLLUMA-FOLLOW");
+  const panel = async () => (await nodesIn(cdp, "SIEVE-FOLLOW")).map((n) => n.nodeValue).filter(Boolean).join(" ");
+  const press = (label) => pressToastButton(context, fb, label, "SIEVE-FOLLOW");
   const frame = () => fb.frames().find((item) => item.parentFrame() && new URL(item.url()).pathname.startsWith("/karim"));
   const inFrame = async (run) => (await frame()?.evaluate(run).catch(() => null)) ?? null;
   const seen = () => inFrame(() => [...document.querySelectorAll('[data-t], [role="banner"]')]
     .filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.dataset.t !== "post").map((e) => e.dataset.t ?? "banner").sort().join());
   const text = () => inFrame(() => document.querySelector("#content").innerText);
   const count = () => inFrame(() => document.querySelectorAll('[data-t="post"]').length);
-  const isShown = () => nodesIn(cdp, "SCROLLUMA-FOLLOW").then((nodes) => nodes.some((n) => n.nodeName === "IFRAME" && n.attributes.includes("own ready")));
+  const isShown = () => nodesIn(cdp, "SIEVE-FOLLOW").then((nodes) => nodes.some((n) => n.nodeName === "IFRAME" && n.attributes.includes("own ready")));
 
   await popup.getByRole("tab", { name: "Checking link" }).click();
   await popup.getByLabel("Check a page or profile").evaluate((input) => {
@@ -931,8 +931,8 @@ async function ownPage(context) {
   // Where a post is in the window, and where it should be: below the bar and the posts before it.
   const place = async (number) => {
     // The wheel scrolls smoothly, and these are several measurements.
-    for (let last = null, now; (now = await fb.evaluate(() => document.querySelector("scrolluma-follow").getBoundingClientRect().bottom)) !== last; last = now) await fb.waitForTimeout(200);
-    const bottom = await fb.evaluate(() => document.querySelector("scrolluma-follow").getBoundingClientRect().bottom);
+    for (let last = null, now; (now = await fb.evaluate(() => document.querySelector("sieve-follow").getBoundingClientRect().bottom)) !== last; last = now) await fb.waitForTimeout(200);
+    const bottom = await fb.evaluate(() => document.querySelector("sieve-follow").getBoundingClientRect().bottom);
     const box = await frame().locator('[data-t="post"]').nth(number - 1).boundingBox();
     const [top, height] = await frame().evaluate((i) => [document.querySelectorAll('[data-t="post"]')[i].getBoundingClientRect().top + scrollY, document.scrollingElement.scrollHeight], number - 1);
     return Math.round(box.y - (bottom - height + top));
@@ -970,7 +970,7 @@ async function ownPage(context) {
     await wheel(900);
     await wheel(900);
     await fb.waitForTimeout(500);
-    const box = await fb.evaluate(() => document.querySelector("scrolluma-follow").getBoundingClientRect().top);
+    const box = await fb.evaluate(() => document.querySelector("sieve-follow").getBoundingClientRect().top);
     check(`it scrolls on a page that is ${name}`, box < -600, box);
     same(`with the posts in place when ${name}`, await place(6), 0);
   }
@@ -1001,8 +1001,8 @@ async function ownPage(context) {
   check("links open in a tab", /^\/karim\/?$/.test(new URL(frame().url()).pathname));
 
   // The same in a tab of its own.
-  const bar = async (label) => pressToastButton(context, fb, label, "SCROLLUMA-TIMELINE");
-  const barSays = async () => (await buttonsIn(cdp, "SCROLLUMA-TIMELINE")).map(({ label }) => label).join();
+  const bar = async (label) => pressToastButton(context, fb, label, "SIEVE-TIMELINE");
+  const barSays = async () => (await buttonsIn(cdp, "SIEVE-TIMELINE")).map(({ label }) => label).join();
   const postCount = () => fb.locator('[data-t="post"]').count();
   const scrolled = () => fb.evaluate(() => scrollY);
   await fb.goto(`${HOME}karim?page=profile`);
@@ -1010,7 +1010,7 @@ async function ownPage(context) {
   check("a cover that is swapped is never painted", await fb.evaluate(() => new Promise((done) => {
     const cover = document.querySelector('[data-t="cover"]');
     const next = cover.cloneNode(true);
-    next.removeAttribute("data-scrolluma-mark");
+    next.removeAttribute("data-sieve-mark");
     cover.replaceWith(next);
     requestAnimationFrame(() => done(next.getClientRects().length === 0));
   })));
@@ -1036,7 +1036,7 @@ async function ownPage(context) {
   await becomes(fb, "their photos page is left alone", []);
   same("without the buttons", await barSays(), "");
   await fb.goto(`${HOME}rahim?page=profile`);
-  await fb.waitForFunction(() => document.documentElement.dataset.scrolluma?.includes("follow"));
+  await fb.waitForFunction(() => document.documentElement.dataset.sieve?.includes("follow"));
   await becomes(fb, "and so is anybody who was not checked", []);
 
 
@@ -1139,7 +1139,7 @@ async function backend(context) {
   await fb.goto(HOME);
   await set(popup, fb, { stories: true });
   await worker.evaluate(() => togglePower());
-  await becomes(fb, "shortcut turns Scrolluma off", []);
+  await becomes(fb, "shortcut turns Sieve off", []);
   await eventually("icon says off", () => popup.evaluate(() => chrome.action.getBadgeText({})), (text) => text === "off");
   await popup.waitForFunction(() => document.querySelector("#power").getAttribute("aria-pressed") === "false");
   check("an open popup follows along", true);
@@ -1153,14 +1153,20 @@ async function backend(context) {
   await settingsPage.goto("chrome://extensions");
   await settingsPage.evaluate(() => chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true }));
   await settingsPage.close();
-  // A tab can still hold a copy from when the extension was called Nirob.
+  // A tab can still hold a copy from when the extension was called Nirob or Scrolluma.
   await fb.evaluate(() => {
-    const old = document.createElement("nirob-follow");
-    old.setAttribute("data-open", "");
-    document.querySelector("#feed").before(old);
-    document.documentElement.dataset.nirob = "follow";
-    document.querySelector("#feed").dataset.nirobMark = "feed";
-    document.documentElement.addEventListener("nirob:replace", () => (window.oldWasStopped = true));
+    window.oldWasStopped = [];
+    for (const name of ["nirob", "scrolluma"]) {
+      const old = document.createElement(`${name}-follow`);
+      old.setAttribute("data-open", "");
+      document.querySelector("#feed").before(old);
+      document.documentElement.setAttribute(`data-${name}`, "follow");
+      document.documentElement.setAttribute(`data-${name}-page`, "home");
+      document.querySelector("#feed").setAttribute(`data-${name}-mark`, "feed");
+      document.documentElement.addEventListener(`${name}:replace`, () => window.oldWasStopped.push(name));
+    }
+    // Scrolluma's ad blocker stays in the page and is told the switches under its name.
+    document.addEventListener("scrolluma:ads", (event) => (window.oldAdsTold = event.detail));
   });
   // A warning from the copy before goes with the update. The new one looks again.
   await worker.evaluate(async () => {
@@ -1186,8 +1192,10 @@ async function backend(context) {
   await addPost(fb, 50, "after-update", "Last Shop", '<a href="/ads/about/">i</a>');
   await eventually("a later ad is reported", () => readLocal(popup, "log"), (log) => log?.some(({ author }) => author?.name === "Last Shop"));
   same("only one copy is running", (await readLocal(popup, "stats")).counts.sponsored, 6);
-  same("a copy under the old name steps aside too", await fb.evaluate(() =>
-    [window.oldWasStopped, document.querySelectorAll("nirob-follow, [data-nirob], [data-nirob-mark]").length]), [true, 0]);
+  same("copies under the old names step aside too", await fb.evaluate(() => [window.oldWasStopped,
+    document.querySelectorAll("nirob-follow, [data-nirob], [data-nirob-mark], scrolluma-follow, [data-scrolluma], [data-scrolluma-page], [data-scrolluma-mark]").length]),
+    [["nirob", "scrolluma"], 0]);
+  same("and the old ad blocker hears the switches", await fb.evaluate(() => typeof window.oldAdsTold), "string");
 
   // The popup says why nothing happens. It has to be opened with Facebook in front.
   const troubleWith = async (page) => {
@@ -1266,7 +1274,7 @@ async function popupLooks(context) {
   same("click inside a hidden feed shows the feed", await stored(), { enabled: true, on: {} });
 
   await p.evaluate(async () => {
-    const day = SCROLLUMA.today();
+    const day = SIEVE.today();
     const at = new Date(2026, 0, 5, 14, 32).getTime();
     const who = (name) => ({ key: `/${name.toLowerCase().replaceAll(" ", ".")}`, name });
     await chrome.storage.local.set({
@@ -1339,12 +1347,12 @@ async function popupLooks(context) {
   await p.getByRole("button", { name: "Point and hide" }).click();
   await p.getByText("Open Facebook in this tab first").waitFor();
   check("point and hide explains itself off Facebook", true);
-  await p.getByRole("button", { name: "Scrolluma on or off" }).click();
+  await p.getByRole("button", { name: "Sieve on or off" }).click();
   check("power off locks toggles", await sw("Hide Home feed").isDisabled());
   same("power off keeps choices", await stored(), { enabled: false, on });
   check("old notice is cleared", !(await p.locator("#notice").textContent()));
   await shot("off");
-  await p.getByRole("button", { name: "Scrolluma on or off" }).click();
+  await p.getByRole("button", { name: "Sieve on or off" }).click();
   await p.getByRole("button", { name: "Turn all off" }).click();
   same("turn all off", await stored(), { enabled: true, on: {} });
 
@@ -1445,7 +1453,7 @@ async function adBlocker(context) {
   // Marketplace draws its ads on the server, so they are found on the page.
   const market = await context.newPage();
   await market.goto(`${HOME}marketplace/?page=market`);
-  await market.waitForFunction(() => document.documentElement.dataset.scrolluma !== undefined);
+  await market.waitForFunction(() => document.documentElement.dataset.sieve !== undefined);
   await set(popup, market, { ads: true });
   await becomes(market, "a Marketplace ad card is hidden, the listings stay", ["market-ad"]);
   await set(popup, market, { sponsored: true });
@@ -1457,8 +1465,8 @@ async function speed(context) {
   const fb = await openFacebook(context);
   await popup.evaluate(() => chrome.storage.local.set({ words: ["cricket", "নির্বাচন", "politics", "real madrid", "giveaway"] }));
   await popup.evaluate(() => chrome.storage.sync.set({ settings: {
-    enabled: true, topics: { want: ["cricket"], avoid: ["politics"], others: "topics", strictness: "balanced" }, on: Object.fromEntries(SCROLLUMA.features.filter((f) => f.id !== "home-feed").map((f) => [f.id, true])) } }));
-  await fb.waitForFunction(() => /\bsponsored\b.*\bmuted\b.*\btopics\b/.test(document.documentElement.dataset.scrolluma));
+    enabled: true, topics: { want: ["cricket"], avoid: ["politics"], others: "topics", strictness: "balanced" }, on: Object.fromEntries(SIEVE.features.filter((f) => f.id !== "home-feed").map((f) => [f.id, true])) } }));
+  await fb.waitForFunction(() => /\bsponsored\b.*\bmuted\b.*\btopics\b/.test(document.documentElement.dataset.sieve));
   const { ms, flashed, lost } = await fb.evaluate(() => new Promise((done) => {
     let seed = 7; // Fixed, so every run checks the same posts.
     const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32;

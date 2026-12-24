@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 for (const file of ["shared/features.js", "content/words.js", "content/topics.js"]) {
   (0, eval)(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
 }
-const { createClassifier, lesson } = SCROLLUMA.topicEngine;
+const { createClassifier, lesson } = SIEVE.topicEngine;
 const classify = createClassifier();
 const topicsOf = (text, model = classify) => model([{ text }]).map(({ id }) => id);
 
@@ -74,7 +74,7 @@ for (const [topic, sentences] of Object.entries(ABOUT)) {
 }
 for (const text of NOTHING) check(!topicsOf(text).length, `nothing expected in "${text}": ${JSON.stringify(classify([{ text }]))}`);
 for (const [topic, text] of NOT_ABOUT) check(!topicsOf(text).includes(topic), `${topic} wrongly found in "${text}"`);
-check(Object.keys(ABOUT).length === SCROLLUMA.topics.length, "every topic has sentences");
+check(Object.keys(ABOUT).length === SIEVE.topics.length, "every topic has sentences");
 
 // An author's name says what a page is about, but a person's name does not.
 const byAuthor = (name, text) => classify([{ text }, { text: name, sureOnly: true }]).map(({ id }) => id);
@@ -106,7 +106,7 @@ const study = (text) => {
 };
 for (const n of ["first", "second", "third", "fourth"]) study(`Cricket: Zubayer Karimov took a wicket in the ${n} innings, brilliant`);
 for (const n of ["Dhaka", "Khulna", "Sylhet", "Bogura"]) study(`Brilliant weather around ${n} this morning, stay cheerful neighbours`);
-const learned = SCROLLUMA.learnedWords(vocab);
+const learned = SIEVE.learnedWords(vocab);
 check(learned.cricket?.includes("zubayer") && learned.cricket.includes("karimov"), `learns names: ${JSON.stringify(learned)}`);
 check(!learned.cricket?.includes("brilliant"), "does not learn words used everywhere");
 check(topicsOf("Zubayer Karimov is back", createClassifier({ learned })).includes("cricket"), "uses what it learned");

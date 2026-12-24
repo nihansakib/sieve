@@ -18,7 +18,7 @@ const LOOK = `<style>
   [role=banner], #left, [role=complementary], [aria-label="Stories"] { display: none; }
 </style>`;
 
-const context = await chromium.launchPersistentContext(await mkdtemp(join(tmpdir(), "scrolluma-")), {
+const context = await chromium.launchPersistentContext(await mkdtemp(join(tmpdir(), "sieve-")), {
   channel: "chromium", headless: true, viewport: { width: 1280, height: 900 },
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
 });
@@ -29,7 +29,7 @@ await context.route(HOME, (route) => route.fulfill({ contentType: "text/html", b
 const popup = await context.newPage();
 await popup.goto(new URL("popup/popup.html", worker.url()).href);
 await popup.evaluate(async (links) => {
-  for (const link of links) await chrome.runtime.sendMessage({ type: "follow", page: SCROLLUMA.follow.parse(link) });
+  for (const link of links) await chrome.runtime.sendMessage({ type: "follow", page: SIEVE.follow.parse(link) });
 }, LINKS);
 const fb = await context.newPage();
 await fb.goto(HOME);
@@ -49,7 +49,7 @@ if (SHOTS) {
 
 // The home feed with somebody's posts in it, scrolled with the wheel.
 await fb.addStyleTag({ content: '[role="banner"] { display: block; position: fixed; inset: 0 0 auto; height: 56px; overflow: hidden }' });
-await popup.evaluate((link) => chrome.runtime.sendMessage({ type: "openChecked", key: SCROLLUMA.follow.parse(link).key, isInFeed: true }), LINKS[0]);
+await popup.evaluate((link) => chrome.runtime.sendMessage({ type: "openChecked", key: SIEVE.follow.parse(link).key, isInFeed: true }), LINKS[0]);
 const inFeed = () => fb.frames().find((frame) => frame.parentFrame() && new URL(frame.url()).pathname.startsWith("/NASA"));
 const countPosts = async () => (await inFeed()?.evaluate(() => {
   document.querySelector('[role="dialog"] [aria-label="Close"]')?.click(); // Facebook's invitation to log in.

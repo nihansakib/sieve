@@ -1,8 +1,8 @@
-// "Point and hide": the user points at something, and Scrolluma remembers what it
+// "Point and hide": the user points at something, and Sieve remembers what it
 // means (whose post it is, its name, where it links) instead of its class names,
 // so the rule keeps working when Facebook changes its code.
-SCROLLUMA.picker = (() => {
-  const { clean, isPost, postOf, author, sidebarSections } = SCROLLUMA.detect;
+SIEVE.picker = (() => {
+  const { clean, isPost, postOf, author, sidebarSections } = SIEVE.detect;
 
   const LANDMARKS =
     '[role="banner"], [role="main"], [role="navigation"], [role="complementary"], [role="dialog"]';
@@ -153,7 +153,7 @@ SCROLLUMA.picker = (() => {
 
   function openLayer(html) {
     close?.();
-    const host = document.createElement("scrolluma-layer");
+    const host = document.createElement("sieve-layer");
     const shadow = host.attachShadow({ mode: "closed" });
     shadow.innerHTML = `<style>${STYLE}</style>${html}`;
     document.documentElement.append(host);

@@ -1,6 +1,14 @@
 # Changelog
 
-What changed in each version of Scrolluma. The newest is first. A release on GitHub takes its notes from here.
+What changed in each version of Sieve. It was called Scrolluma before version 10, and Nirob before version 9. The newest is first. A release on GitHub takes its notes from here.
+
+## 10.0.0 (2026-12-24)
+
+### Changed
+
+- A new name, Sieve, and a new logo. The extension was called Scrolluma before.
+- The address bar keyword is now `sieve`.
+- Your settings stay. Facebook tabs that are open during the update switch over without a refresh.
 
 ## 9.2.2 (2026-12-24)
 

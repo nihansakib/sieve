@@ -10,7 +10,7 @@ const pages = [
   { key: "/karim", name: "Abdul Karim", url: "https://www.facebook.com/karim", isPage: false, id: "100000000000042" },
   { key: "/rahim", url: "https://www.facebook.com/rahim", isPage: false },
 ];
-const read = (text, me = "7") => SCROLLUMA.search.read(text, { pages, me, now });
+const read = (text, me = "7") => SIEVE.search.read(text, { pages, me, now });
 
 let total = 0;
 let failed = 0;
@@ -82,7 +82,7 @@ same("a word finds everything with it", parts("all:eid mubarak 2023"), ["faceboo
 
 // The user's own codes.
 const own = { khela: "cricket on:nasa sort:new", nasar: "all:nasa" };
-const mine = (text) => SCROLLUMA.search.read(text, { pages, now, own });
+const mine = (text) => SIEVE.search.read(text, { pages, now, own });
 same("a code is made", mine("!Moon = moon nasa 2023").save, { name: "moon", text: "moon nasa 2023" });
 same("and says what it does", mine("!moon = moon nasa 2023").says, "Saves !moon. Posts with moon, by NASA - National Aeronautics, in 2023");
 same("it stands for its search", mine("!khela").url, read("cricket on:nasa sort:new").url);
@@ -90,11 +90,11 @@ same("with more words", mine("!KHELA 2023").url, read("cricket on:nasa sort:new 
 same("it can show somebody", shown(mine("!nasar")), ["/nasa", "All posts", "/NASA"]);
 same("one can be made from another", mine("!notun = !khela 2023").save.text, "cricket on:nasa sort:new 2023");
 same("Bangla names", mine("!খেলা = ক্রিকেট").save, { name: "খেলা", text: "ক্রিকেট" });
-same("ready searches for it too", SCROLLUMA.search.ideas("!khela", { pages, now, own }).length > 2, true);
-same("none while making one", SCROLLUMA.search.ideas("!x = moon", { pages, now, own }), []);
+same("ready searches for it too", SIEVE.search.ideas("!khela", { pages, now, own }).length > 2, true);
+same("none while making one", SIEVE.search.ideas("!x = moon", { pages, now, own }), []);
 same("mistakes are explained", ["!none", "!x =", "!x = moon year:1999", `!x = ${"moon ".repeat(50)}`].map((text) => mine(text).error?.slice(0, 22)),
   ["You have no !none yet.", "Write a search after !", "year: needs a date suc", "That is too long for a"]);
-same("there is a limit", /room for 30/.test(SCROLLUMA.search.read("!x = moon", { own: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`c${i}`, "moon"])) }).error), true);
+same("there is a limit", /room for 30/.test(SIEVE.search.read("!x = moon", { own: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`c${i}`, "moon"])) }).error), true);
 same("inherited names are no codes", /You have no/.test(mine("!constructor").error), true);
 
 // In the user's own words. The right side is the same search written in codes.
@@ -115,14 +115,14 @@ for (const [text, coded] of Object.entries({
   same(`"${text}" means ${coded}`, plain(read(text).url) ?? read(text), plain(read(coded).url) ?? read(coded));
 }
 
-const ideas = SCROLLUMA.search.ideas("moon", { pages, now });
+const ideas = SIEVE.search.ideas("moon", { pages, now });
 same("ready searches while typing", ideas.map(({ text }) => text), ["moon sort:new", "moon on:nasa", "moon on:karim", "moon year:2026", "moon by:friends", "moon in:videos", "moon in:marketplace", "moon via:google"]);
 same("each somewhere else", new Set(ideas.map(({ url }) => url)).size, ideas.length);
-same("only those that work", SCROLLUMA.search.ideas("moon", { pages: [pages[2]], now }).some(({ text }) => /on:rahim/.test(text)), false);
-same("none without words", SCROLLUMA.search.ideas("my:likes", { pages, now }), []);
-same("they keep what was understood, and not its words", SCROLLUMA.search.ideas("karim eid 2023 notun", { pages, now }).map(({ text }) => text),
+same("only those that work", SIEVE.search.ideas("moon", { pages: [pages[2]], now }).some(({ text }) => /on:rahim/.test(text)), false);
+same("none without words", SIEVE.search.ideas("my:likes", { pages, now }), []);
+same("they keep what was understood, and not its words", SIEVE.search.ideas("karim eid 2023 notun", { pages, now }).map(({ text }) => text),
   ["eid year:2023 sort:new on:nasa", "eid year:2023 sort:new by:friends", "eid in:videos", "eid sort:new in:marketplace", "eid on:/karim year:2023 via:google"]);
-same("none for a mistake", SCROLLUMA.search.ideas("moon year:1999", { pages, now }), []);
+same("none for a mistake", SIEVE.search.ideas("moon year:1999", { pages, now }), []);
 
 for (const [text, word] of Object.entries({
   "": "Add a word", "year:2023": "Add a word", "moon in:cats": "in: knows", "moon by:nasa": "by: knows", "moon sort:old": "sort: knows new", "moon via:bing": "via: knows",
@@ -136,10 +136,10 @@ for (const [text, word] of Object.entries({
 })) same(`"${text}" is explained`, read(text).error?.includes(word) || read(text), true);
 
 // Every code in the list works, together with a word.
-for (const [level, codes] of SCROLLUMA.search.codes(now)) {
+for (const [level, codes] of SIEVE.search.codes(now)) {
   for (const [code] of codes) {
     const text = code.replace(":name", ":nasa");
-    const words = SCROLLUMA.search.isAlone(code) ? "" : /^(max|city):/.test(code) ? "moon in:marketplace " : "moon ";
+    const words = SIEVE.search.isAlone(code) ? "" : /^(max|city):/.test(code) ? "moon in:marketplace " : "moon ";
     same(`${level}: ${code}`, read(words + text).error, undefined);
   }
 }

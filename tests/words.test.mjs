@@ -2,9 +2,9 @@
 // Run with: node tests/words.test.mjs
 import { readFileSync } from "node:fs";
 
-globalThis.SCROLLUMA = {};
+globalThis.SIEVE = {};
 (0, eval)(readFileSync(new URL("../content/words.js", import.meta.url), "utf8"));
-const { createMatcher } = SCROLLUMA.words;
+const { createMatcher } = SIEVE.words;
 
 const MATCH = [
   ["cricket", "আজ ক্রিকেট খেলা"], ["cricket", "ক্রিকেটের খবর"], ["cricket", "Crickets at night"],

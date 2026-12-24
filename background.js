@@ -24,7 +24,7 @@ const addTo = (key, item, same) =>
   update(key, (list = []) => [...list.filter((old) => !same(old)), item]);
 const removeFrom = (key, matches) => update(key, (list = []) => list.filter((old) => !matches(old)));
 
-const sameDay = (record, empty) => (record?.day === SCROLLUMA.today() ? record : { day: SCROLLUMA.today(), ...empty });
+const sameDay = (record, empty) => (record?.day === SIEVE.today() ? record : { day: SIEVE.today(), ...empty });
 
 // ---- Learning ----------------------------------------------------------------
 
@@ -162,7 +162,7 @@ const handlers = {
   // "Hide all politics", offered after hiding one post.
   async avoidTopic({ id, undo }) {
     const { settings } = await chrome.storage.sync.get("settings");
-    const current = { ...SCROLLUMA.defaults, ...settings };
+    const current = { ...SIEVE.defaults, ...settings };
     const without = (list) => list.filter((other) => other !== id);
     const { want, avoid } = current.topics;
     const topics = { ...current.topics, want: without(want), avoid: undo ? without(avoid) : [...without(avoid), id] };
@@ -178,13 +178,13 @@ const handlers = {
       return [checked, ...list.filter((other) => other !== known)];
     }),
 
-  // Opens what was checked above the home feed, or on its own page when Scrolluma shows
+  // Opens what was checked above the home feed, or on its own page when Sieve shows
   // nothing in the feed.
   async openChecked({ key, part = "All posts", isInFeed }) {
     const { follows = [] } = await chrome.storage.local.get("follows");
     const page = follows.find((other) => other.key === key);
     if (!page) return;
-    if (!isInFeed) return void (await chrome.tabs.create({ url: SCROLLUMA.follow.sections(page).find(({ label }) => label === part).url }));
+    if (!isInFeed) return void (await chrome.tabs.create({ url: SIEVE.follow.sections(page).find(({ label }) => label === part).url }));
     await update("opened", () => key);
     const [home] = (await chrome.tabs.query({ url: FACEBOOK }))
       .filter(({ url }) => ["/", "/home.php"].includes(new URL(url).pathname))
@@ -205,7 +205,7 @@ const handlers = {
   // What somebody's own page says: the name, and the address Facebook uses itself.
   // A numbered address leads on to one with a name, which the feed uses as well.
   async found({ key, name, address, id }) {
-    const now = SCROLLUMA.follow.parse(address).key;
+    const now = SIEVE.follow.parse(address).key;
     await update("follows", (list = []) =>
       list.map((page) => {
         if (page.key !== key) return page;
@@ -246,13 +246,13 @@ const handlers = {
   open: ({ key }) => update("opened", () => key),
 
   // Facebook changes its pages now and then. Each tab checks by itself whether
-  // Scrolluma can still read them, and the toolbar icon warns when it can't.
+  // Sieve can still read them, and the toolbar icon warns when it can't.
   async health({ missing, repaired }) {
     await update("health", () => ({ at: Date.now(), missing, repaired }));
     await showState();
   },
 
-  // Counts which words come up with which topic. See SCROLLUMA.learnedWords.
+  // Counts which words come up with which topic. See SIEVE.learnedWords.
   study: ({ lessons }) =>
     update("vocab", (vocab) => {
       const seen = new Set(vocab?.seen); // The same post must not teach twice.
@@ -306,7 +306,7 @@ const loaded = (id) =>
 
 async function togglePower() {
   const { settings } = await chrome.storage.sync.get("settings");
-  const current = { ...SCROLLUMA.defaults, ...settings };
+  const current = { ...SIEVE.defaults, ...settings };
   await chrome.storage.sync.set({ settings: { ...current, enabled: !current.enabled } });
 }
 
@@ -334,20 +334,20 @@ const escapeXml = (text) => text.replace(/[<>&'"]/g, (sign) => `&#${sign.charCod
 
 chrome.omnibox.onInputChanged.addListener(async (text, suggest) => {
   const context = await searchContext();
-  const { says, error } = SCROLLUMA.search.read(text, context);
+  const { says, error } = SIEVE.search.read(text, context);
   chrome.omnibox.setDefaultSuggestion({ description: escapeXml(text.trim() ? (error ?? says) : "Search Facebook in your own words") });
-  suggest(SCROLLUMA.search.ideas(text, context).slice(0, 5).map((idea) => ({ content: idea.text, description: escapeXml(idea.says) })));
+  suggest(SIEVE.search.ideas(text, context).slice(0, 5).map((idea) => ({ content: idea.text, description: escapeXml(idea.says) })));
 });
 
 chrome.omnibox.onInputEntered.addListener(async (text, place) => {
-  const { url, page, part, save } = SCROLLUMA.search.read(text, await searchContext());
+  const { url, page, part, save } = SIEVE.search.read(text, await searchContext());
   const { settings: stored } = await chrome.storage.sync.get("settings");
-  const settings = { ...SCROLLUMA.defaults, ...stored };
+  const settings = { ...SIEVE.defaults, ...stored };
   if (save) return chrome.storage.sync.set({ settings: { ...settings, codes: { ...settings.codes, [save.name]: save.text } } });
   if (page) {
     const { follows = [], usage } = await chrome.storage.local.get(["follows", "usage"]);
     if (!follows.some(({ key }) => key === page.key)) await handlers.follow({ page });
-    const isInFeed = settings.enabled && settings.follow.panel && !SCROLLUMA.feedPause(settings, usage);
+    const isInFeed = settings.enabled && settings.follow.panel && !SIEVE.feedPause(settings, usage);
     return handlers.openChecked({ key: page.key, part, isInFeed });
   }
   if (!url) return;
@@ -360,7 +360,7 @@ chrome.omnibox.onInputEntered.addListener(async (text, place) => {
 async function showState() {
   const { settings } = await chrome.storage.sync.get("settings");
   const { health, follows = [] } = await chrome.storage.local.get(["health", "follows"]);
-  const news = follows.reduce((sum, page) => sum + SCROLLUMA.follow.newPosts(page).length, 0);
+  const news = follows.reduce((sum, page) => sum + SIEVE.follow.newPosts(page).length, 0);
   const isOff = settings?.enabled === false;
   const isBroken = !isOff && health?.missing.length > 0;
   await chrome.action.setBadgeBackgroundColor({ color: isBroken ? "#b3402e" : "#56617f" });
@@ -375,7 +375,7 @@ chrome.runtime.onStartup.addListener(showState);
 // ---- Install and update ------------------------------------------------------
 
 // Chrome only adds content scripts to pages opened later. Adding them here makes
-// Scrolluma work in Facebook tabs that are already open, without a refresh.
+// Sieve work in Facebook tabs that are already open, without a refresh.
 async function startInOpenTabs() {
   for (const tab of await chrome.tabs.query({ url: FACEBOOK })) {
     if (tab.discarded || tab.url.includes("/adsmanager/")) continue;
@@ -406,7 +406,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
   if (reason === "update" && isOlder(previousVersion, "9.2.0")) {
     const { settings } = await chrome.storage.sync.get("settings");
     if (settings?.on && !settings.on.ads) {
-      const ads = SCROLLUMA.features.find(({ id }) => id === "ads");
+      const ads = SIEVE.features.find(({ id }) => id === "ads");
       for (const { id } of ads.children) delete settings.on[id];
       settings.on.ads = true;
       await chrome.storage.sync.set({ settings });
@@ -415,7 +415,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
   await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: "pick",
-    title: "Hide this with Scrolluma",
+    title: "Hide this with Sieve",
     contexts: ["page", "selection", "link", "image", "video", "editable"],
     documentUrlPatterns: FACEBOOK,
   });

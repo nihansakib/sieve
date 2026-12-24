@@ -1,7 +1,7 @@
 // Somebody's own Facebook page, where Facebook has all their posts. This finds what
 // is around the posts, and loads older ones for as long as the user wants. `doc` is
 // the page itself, or the one in the frame above the home feed.
-SCROLLUMA.createTimeline = (doc, { onChange, isButton = () => false }) => {
+SIEVE.createTimeline = (doc, { onChange, isButton = () => false }) => {
   const POST = '[aria-posinset]:not([role]), [role="article"]'; // A numbered card with a role is in a tray.
   const STEP_MS = 700; // Between two loads, at the pace of somebody scrolling.
   const NUDGE_MS = 2500;
@@ -131,7 +131,7 @@ SCROLLUMA.createTimeline = (doc, { onChange, isButton = () => false }) => {
 };
 
 // The same on somebody's own page in a tab, with buttons at the bottom.
-SCROLLUMA.timelineBar = (() => {
+SIEVE.timelineBar = (() => {
   const STYLE = `
     :host { all: initial; }
     .bar { position: fixed; z-index: 2147483640; left: 50%; bottom: 24px; transform: translateX(-50%);
@@ -159,7 +159,7 @@ SCROLLUMA.timelineBar = (() => {
   }
 
   function create(onChange) {
-    host = document.createElement("scrolluma-timeline");
+    host = document.createElement("sieve-timeline");
     const root = host.attachShadow({ mode: "closed" });
     find = (selector) => root.querySelector(selector);
     root.innerHTML = `<style>${STYLE}</style>
@@ -169,7 +169,7 @@ SCROLLUMA.timelineBar = (() => {
         <button class="newest" type="button">Back to newest</button>
         <button class="whole" type="button"></button>
       </div>`;
-    timeline = SCROLLUMA.createTimeline(document, { onChange: draw, isButton: (event) => event.composedPath().includes(host) });
+    timeline = SIEVE.createTimeline(document, { onChange: draw, isButton: (event) => event.composedPath().includes(host) });
     find(".older").addEventListener("click", timeline.toggle);
     find(".newest").addEventListener("click", timeline.toNewest);
     find(".whole").addEventListener("click", () => {

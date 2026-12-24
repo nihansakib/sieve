@@ -1,10 +1,10 @@
-// Pages and profiles followed inside Scrolluma, under "Checking link". Their public posts come from the page
+// Pages and profiles followed inside Sieve, under "Checking link". Their public posts come from the page
 // embed Facebook offers to any website, so nothing is collected from the user's
 // account. A followed page is
 //   { key, url, name, aliases, isPage, posts: [{ id, time, text }], seen, about, checkedAt }
 // where isPage is null until its embed has been read, and false for profiles that
 // Facebook doesn't embed.
-SCROLLUMA.follow = (() => {
+SIEVE.follow = (() => {
   const HOSTS = /^((www|web|m|mbasic|touch|[a-z]{2}-[a-z]{2})\.)?(facebook|fb)\.com$/;
   // First parts of addresses that aren't somebody's name.
   const PLACES = new Set(
@@ -68,7 +68,7 @@ SCROLLUMA.follow = (() => {
   function embedUrl({ key, url }, { width, height, isShown }) {
     const params = new URLSearchParams({
       href: url, tabs: "timeline", width, height, small_header: true, hide_cover: true, adapt_container_width: true,
-      scrolluma: key, shown: isShown ? 1 : 0, // For follow/embed.js. Facebook ignores these.
+      sieve: key, shown: isShown ? 1 : 0, // For follow/embed.js. Facebook ignores these.
     });
     return `https://www.facebook.com/plugins/page.php?${params}`;
   }

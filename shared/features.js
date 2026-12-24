@@ -3,7 +3,7 @@
 //
 // To add one: add an entry here, then a rule for its id in content/content.css.
 // `hue` is its colour in the popup's map and list.
-globalThis.SCROLLUMA = {
+globalThis.SIEVE = {
   features: [
     { id: "home-feed", label: "Home feed", hue: 265 },
     { id: "stories", label: "Stories", hue: 80 },

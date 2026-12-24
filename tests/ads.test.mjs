@@ -24,21 +24,21 @@ const makeRequest = () => class FakeRequest {
   get response() { return this.responseType === "json" ? JSON.parse(this.body) : this.body; }
 };
 
-function load(path = "/") {
+function load(path = "/", before = "") {
   const document = new EventTarget();
   const context = vm.createContext({
     document, location: { pathname: path, href: `https://www.facebook.com${path}` },
     CustomEvent, EventTarget, TextEncoder, URL, URLSearchParams, setTimeout, XMLHttpRequest: makeRequest(),
   });
-  vm.runInContext("globalThis.window = globalThis", context);
+  vm.runInContext("globalThis.window = globalThis;" + before, context);
   vm.runInContext(SOURCE, context);
   const json = vm.runInContext("JSON", context); // The world's own, as the page sees it.
   const found = [];
-  document.addEventListener("scrolluma:ads-found", (event) => found.push(JSON.parse(event.detail)));
+  document.addEventListener("sieve:ads-found", (event) => found.push(JSON.parse(event.detail)));
   return {
     context, json, found,
     parse: (value) => JSON.parse(JSON.stringify(json.parse(typeof value === "string" ? value : JSON.stringify(value)))),
-    say: (kinds) => document.dispatchEvent(new CustomEvent("scrolluma:ads", { detail: kinds })),
+    say: (kinds) => document.dispatchEvent(new CustomEvent("sieve:ads", { detail: kinds })),
     removed: () => found.flatMap((report) => report.removed),
     drawn: () => found.flatMap((report) => report.drawn),
   };
@@ -288,6 +288,19 @@ const adStory = (id, extra) => story(id, { actors: [{ __typename: "Page", name: 
   // About 1.6 times on a quiet computer. Other tests running beside it can make it more.
   check("a big feed page costs at most three plain parses", bigHooked < bigNative * 3 + 1, `${bigHooked.toFixed(2)} vs ${bigNative.toFixed(2)} ms`);
   check("a small call stays under 2 µs", smallHooked < 0.002, `${(smallHooked * 1e3).toFixed(2)} µs`);
+}
+
+// ---- After an update -------------------------------------------------------------
+
+{
+  // A copy from before the update keeps the page, also one from when the extension was
+  // called Scrolluma. Two copies would both take apart every answer.
+  for (const name of ["sieve", "scrolluma"]) {
+    const { context } = load("/", `window[Symbol.for("${name}.ads")] = true; globalThis.before = JSON.parse;`);
+    same(`a copy already there as ${name} keeps the page`, vm.runInContext("JSON.parse === before", context), true);
+  }
+  const { context } = load("/", "globalThis.before = JSON.parse;");
+  same("a page without a copy gets one", vm.runInContext("JSON.parse === before", context), false);
 }
 
 const failed = results.filter((r) => !r.ok);

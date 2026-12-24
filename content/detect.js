@@ -3,11 +3,11 @@
 // Facebook's class names change constantly and it disguises its ad labels, so
 // this relies on things that are hard to disguise: roles, link targets, what a
 // label looks like once drawn, and what the text says.
-SCROLLUMA.detect = (() => {
+SIEVE.detect = (() => {
   // Facebook numbers its feed posts: a plain div[aria-posinset] (2026, no role=feed any
   // more). aria-posinset on something with a role is a card in a tray of stories or a
-  // carousel, not a post. data-scrolluma-post is our own mark, see adoptPosts.
-  const NUMBERED = "[aria-posinset]:not([role]), [data-scrolluma-post]";
+  // carousel, not a post. data-sieve-post is our own mark, see adoptPosts.
+  const NUMBERED = "[aria-posinset]:not([role]), [data-sieve-post]";
   const POST = `[role="main"] :is(${NUMBERED}), [role="feed"] > div`;
   const COMMENT =
     '[role="article"][aria-label]:not([aria-posinset]):not([aria-labelledby])';
@@ -125,8 +125,8 @@ SCROLLUMA.detect = (() => {
     const children = [...feed.children];
     const found = children
       .slice(children.findIndex((child) => members.has(child)))
-      .filter((child) => !child.hasAttribute("data-scrolluma-post") && child.querySelector("a, [role='button']"));
-    for (const child of found) child.setAttribute("data-scrolluma-post", "");
+      .filter((child) => !child.hasAttribute("data-sieve-post") && child.querySelector("a, [role='button']"));
+    for (const child of found) child.setAttribute("data-sieve-post", "");
     return found;
   }
 
@@ -494,7 +494,7 @@ SCROLLUMA.detect = (() => {
   function outline(element, depth = 0, lines = []) {
     if (lines.length >= 80) return lines;
     const role = element.getAttribute("role");
-    const names = element.getAttributeNames().filter((n) => !/^(class|style|role|id)$|^data-scrolluma/.test(n));
+    const names = element.getAttributeNames().filter((n) => !/^(class|style|role|id)$|^data-sieve/.test(n));
     const kind = /\/(l\.php|reel|stories|posts|permalink|groups|photo|videos|ads\/about)\b/.exec(
       element.getAttribute("href") ?? "",
     )?.[1];
@@ -525,7 +525,7 @@ SCROLLUMA.detect = (() => {
       ["Left sidebar links", count('[role="navigation"]:not([role="banner"] *) li')],
       ["Right sidebar blocks", sidebarSections().length],
     ].map(([label, found, ok], i) => ({ label, found, ok: ok ?? found > 0, isVital: i < 3 }));
-    const repaired = document.querySelector("[data-scrolluma-post]") !== null;
+    const repaired = document.querySelector("[data-sieve-post]") !== null;
     const report = [
       `Language: ${document.documentElement.lang || "unknown"}`,
       `Self-repair in use: ${repaired ? "yes" : "no"}`,
@@ -542,7 +542,7 @@ SCROLLUMA.detect = (() => {
     snippet: (post) => bodyText(post).slice(0, 100),
     cluesOf: (post) => [...adClues(post), ...baitClues(post)].map(({ id }) => id),
     setTrust: (next) => { trust = next; },
-    setWords: (words) => { findMuted = SCROLLUMA.words.createMatcher(words); },
+    setWords: (words) => { findMuted = SIEVE.words.createMatcher(words); },
     postChecks: {
       sponsored: checkSponsored,
       "suggested-posts": checkSuggested,

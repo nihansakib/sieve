@@ -1,8 +1,8 @@
 // Shows somebody from Checking link in the home feed, in place of the user's own
 // posts, and a bar above it to choose whose posts to see. It also looks, now and then
 // and one at a time, whether pages have new posts.
-SCROLLUMA.followPanel = (() => {
-  const { follow, createTimeline, createStream } = SCROLLUMA;
+SIEVE.followPanel = (() => {
+  const { follow, createTimeline, createStream } = SIEVE;
   const { partOf } = follow;
   const CHECK_MS = 30 * 60 * 1000;
   const PROFILE_CHECK_MS = 24 * 60 * 60 * 1000; // Profiles rarely become pages.
@@ -52,10 +52,10 @@ SCROLLUMA.followPanel = (() => {
   const INSIDE = `
     html { overflow: hidden !important; }
     [role="main"] { box-sizing: border-box; padding-inline: 8px !important; }
-    [role="banner"], [data-scrolluma-beside="other"] { display: none !important; }
-    [data-scrolluma-beside="cover"] { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
-    [data-scrolluma-beside="cover"], [data-scrolluma-beside="cover"] * { visibility: hidden !important; }
-    [data-scrolluma-beside="around"] { width: 100% !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }`;
+    [role="banner"], [data-sieve-beside="other"] { display: none !important; }
+    [data-sieve-beside="cover"] { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+    [data-sieve-beside="cover"], [data-sieve-beside="cover"] * { visibility: hidden !important; }
+    [data-sieve-beside="around"] { width: 100% !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }`;
 
   let host = null;
   let root = null;
@@ -73,7 +73,7 @@ SCROLLUMA.followPanel = (() => {
   const find = (selector) => root.querySelector(selector);
 
   function create() {
-    host = document.createElement("scrolluma-follow");
+    host = document.createElement("sieve-follow");
     root = host.attachShadow({ mode: "closed" });
     root.innerHTML = `<style>${STYLE}</style>
       <section class="panel" aria-label="Checking link">
@@ -156,8 +156,8 @@ SCROLLUMA.followPanel = (() => {
       if (partOf(doc.location) !== goal) return goOn();
       const { timeline } = me;
       const rest = goal ? timeline.cover() : timeline.around({ isStrict: true });
-      for (const element of rest) element.setAttribute("data-scrolluma-beside", element.querySelector("h1") ? "cover" : "other");
-      for (const element of goal ? [] : timeline.holders()) element.setAttribute("data-scrolluma-beside", "around");
+      for (const element of rest) element.setAttribute("data-sieve-beside", element.querySelector("h1") ? "cover" : "other");
+      for (const element of goal ? [] : timeline.holders()) element.setAttribute("data-sieve-beside", "around");
       if (me.state !== "ready" && (goal ? timeline.isCoverGone() : timeline.hasPosts())) {
         // The top bar is hidden, and so is the room for it.
         const top = doc.querySelector('[role="main"]').getBoundingClientRect().top + doc.scrollingElement.scrollTop;

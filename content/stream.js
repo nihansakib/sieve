@@ -2,7 +2,7 @@
 // own. `room` is as tall as everything in the frame. The frame itself is as tall as
 // the window, stays in view, and shows what belongs at that place. So Facebook loads
 // more on the way down as it does in a window, and what it opens on top fits.
-SCROLLUMA.createStream = (room, frame) => {
+SIEVE.createStream = (room, frame) => {
   const TOP = 56; // Facebook's top bar.
   const COVER_MS = 600; // Facebook makes room for a dialog first, and then shows it.
   let doc = null;

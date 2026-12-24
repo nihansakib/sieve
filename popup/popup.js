@@ -69,16 +69,16 @@ const openView = setUpTabs($("views"));
 
 // ---- State -------------------------------------------------------------------
 
-let settings = structuredClone(SCROLLUMA.defaults);
+let settings = structuredClone(SIEVE.defaults);
 // Written by background.js; the popup only reads it.
 const local = { picks: [], words: [], allowed: [], log: [], stats: null, usage: null, vocab: null, ai: null, health: null, corrections: [], follows: [], me: null };
 const send = (message) => chrome.runtime.sendMessage(message);
 
-const feedPause = () => SCROLLUMA.feedPause(settings, local.usage);
+const feedPause = () => SIEVE.feedPause(settings, local.usage);
 
 // Every toggle by id: its own entry, its parent (if any) and its colour.
 const toggles = new Map();
-for (const feature of SCROLLUMA.features) {
+for (const feature of SIEVE.features) {
   toggles.set(feature.id, { ...feature, name: feature.label });
   for (const child of feature.children ?? []) {
     toggles.set(child.id, {
@@ -208,8 +208,8 @@ for (const list of ["want", "avoid"]) {
   };
   select.append(
     new Option("Choose a topic or kind of post", ""),
-    group("Topics", SCROLLUMA.topics),
-    group("Kind of post", SCROLLUMA.kinds),
+    group("Topics", SIEVE.topics),
+    group("Kind of post", SIEVE.kinds),
     new Option("Write your own", "own"),
   );
   select.addEventListener("change", () => {
@@ -237,11 +237,11 @@ $("forget").addEventListener("click", () => send({ type: "forgetWords" }));
 function findOnFacebook(id) {
   const { want } = settings.topics;
   const where = want.includes("kind:video") || want.includes("kind:reel") ? "videos" : want.includes("kind:photo") ? "photos" : "posts";
-  chrome.tabs.create({ url: `https://www.facebook.com/search/${where}/?q=${encodeURIComponent(SCROLLUMA.tasteName(id))}` });
+  chrome.tabs.create({ url: `https://www.facebook.com/search/${where}/?q=${encodeURIComponent(SIEVE.tasteName(id))}` });
 }
 
 function createTasteChip(list, id) {
-  const name = SCROLLUMA.tasteName(id);
+  const name = SIEVE.tasteName(id);
   const chip = createElement("li", "");
   chip.append(createElement("span", "grow", name));
   if (list === "want" && !isKind(id)) {
@@ -264,7 +264,7 @@ function createTasteChip(list, id) {
 
 function describeWant({ want, others }) {
   if (!want.length) return "Pick what interests you, then choose what happens to the rest.";
-  const names = want.filter((id) => !isKind(id)).map((id) => SCROLLUMA.tasteName(id));
+  const names = want.filter((id) => !isKind(id)).map((id) => SIEVE.tasteName(id));
   const kinds = want.filter(isKind).map((id) => KIND_NAMES[id]);
   const what = `${kinds.length ? joinOr.format(kinds) : "posts"}${names.length ? ` about ${joinOr.format(names)}` : ""}`;
   if (others === "show") return `Outlines ${what} in your home feed.`;
@@ -275,14 +275,14 @@ function describeWant({ want, others }) {
 
 function describeAvoid({ avoid }) {
   if (!avoid.length) return "These are hidden from your home feed, even if you also want something in them.";
-  const names = avoid.filter((id) => !isKind(id)).map((id) => SCROLLUMA.tasteName(id));
+  const names = avoid.filter((id) => !isKind(id)).map((id) => SIEVE.tasteName(id));
   const kinds = avoid.filter(isKind).map((id) => KIND_NAMES[id]);
   return `Hides ${joinOr.format([...kinds, ...(names.length ? [`anything about ${joinOr.format(names)}`] : [])])}.`;
 }
 
 function describeAi() {
   if (!settings.ai) return "Off. Topics are found by known words only.";
-  const today = local.ai?.day === SCROLLUMA.today() ? local.ai : null;
+  const today = local.ai?.day === SIEVE.today() ? local.ai : null;
   if (today?.error) return `The AI is not working, so topics are found by known words only. Reason: ${today.error}`;
   const about = "Works inside Chrome. Your posts never leave this computer.";
   if (!today?.posts) return about;
@@ -306,8 +306,8 @@ function renderTopics() {
   $("ai").checked = settings.ai;
   $("ai-state").textContent = describeAi();
 
-  const learned = Object.entries(SCROLLUMA.learnedWords(local.vocab))
-    .map(([id, words]) => `${SCROLLUMA.tasteName(id)}: ${words.slice(0, 8).join(", ")}.`);
+  const learned = Object.entries(SIEVE.learnedWords(local.vocab))
+    .map(([id, words]) => `${SIEVE.tasteName(id)}: ${words.slice(0, 8).join(", ")}.`);
   const { length } = local.corrections;
   if (length) learned.push(`${length} ${length === 1 ? "correction" : "corrections"} from you.`);
   $("forget").hidden = !learned.length;
@@ -322,7 +322,7 @@ function showFeedTopics(answer) {
   const found = Object.entries(answer.counts).sort((a, b) => b[1] - a[1]);
   $("feed-topics").replaceChildren(
     ...found.map(([id, count]) => {
-      const name = SCROLLUMA.tasteName(id);
+      const name = SIEVE.tasteName(id);
       const row = createElement("li", "row");
       row.append(createElement("span", "grow", name), createElement("span", "count", count === 1 ? "1 post" : `${count} posts`));
       for (const [list, text, label] of [["want", "Want", `I want to see ${name}`], ["avoid", "Avoid", `I don't want to see ${name}`]]) {
@@ -380,7 +380,7 @@ function renderRules() {
   $("muted-count").textContent = muted ? `${muted} today` : "";
 
   const { limit, hours } = settings;
-  const usage = local.usage?.day === SCROLLUMA.today() ? local.usage : { seconds: 0, extra: 0 };
+  const usage = local.usage?.day === SIEVE.today() ? local.usage : { seconds: 0, extra: 0 };
   $("limit").value = limit;
   $("spent").hidden = !limit;
   const total = limit + Math.round(usage.extra / 60);
@@ -473,7 +473,7 @@ $("clear-log").addEventListener("click", () => send({ type: "clearLog" }));
 
 function renderHealth() {
   if (!local.health) {
-    $("health").textContent = "Scrolluma also checks this by itself when you open Facebook.";
+    $("health").textContent = "Sieve also checks this by itself when you open Facebook.";
     return;
   }
   const { at, missing, repaired } = local.health;
@@ -504,7 +504,7 @@ function showCheckup({ isHome, checks, repaired, report: details }) {
     ? "Run this on the Facebook home page for a useful answer."
     : missing
       ? `${missing} of ${checks.length} parts not found. The report shows what changed, without names or text.`
-      : `Scrolluma can read this page${repaired ? ", using self-repair" : ""}.`;
+      : `Sieve can read this page${repaired ? ", using self-repair" : ""}.`;
   $("checks").replaceChildren(
     ...checks.map(({ label, found, ok }) => {
       const line = createElement("li", ok ? "" : "missing", label);
@@ -512,7 +512,7 @@ function showCheckup({ isHome, checks, repaired, report: details }) {
       return line;
     }),
   );
-  report = `Scrolluma ${chrome.runtime.getManifest().version}\n${navigator.userAgent}\n${details}`;
+  report = `Sieve ${chrome.runtime.getManifest().version}\n${navigator.userAgent}\n${details}`;
   $("copy-report").textContent = "Copy report";
   $("checkup-result").hidden = false;
 }
@@ -530,7 +530,7 @@ $("copy-report").addEventListener("click", async () => {
 
 // ---- Checking link -----------------------------------------------------------
 
-const { follow } = SCROLLUMA;
+const { follow } = SIEVE;
 const listAnd = new Intl.ListFormat("en");
 let shownPage = null; // The key of the page whose posts are open in the popup.
 
@@ -617,7 +617,7 @@ function renderPage() {
   $("follow-latest").hidden = !page;
   if (!page || !isOpen) return $("follow-posts").replaceChildren();
   $("follow-name").textContent = follow.nameOf(page);
-  const topics = (page.about ?? []).map((id) => SCROLLUMA.tasteName(id));
+  const topics = (page.about ?? []).map((id) => SIEVE.tasteName(id));
   $("follow-about").textContent =
     page.isPage === false
       ? "All posts opens in your feed. Posts by this profile are also outlined when they come up there."
@@ -641,7 +641,7 @@ function renderPage() {
   search.addEventListener("click", () => insertCode(`on:${follow.shortName(page)}`));
   $("follow-sections").append(search);
   // Facebook's own page about the user and one friend.
-  const both = page.isPage === false && SCROLLUMA.search.read(`with:${page.key}`, searchContext());
+  const both = page.isPage === false && SIEVE.search.read(`with:${page.key}`, searchContext());
   if (both.url) {
     const link = createElement("a", "link", "You and them");
     Object.assign(link, { href: both.url, target: "_blank" });
@@ -686,14 +686,14 @@ $("tabs").addEventListener("click", () => {
 // ---- Search codes ------------------------------------------------------------
 
 const searchContext = () => ({ pages: local.follows, me: local.me, own: settings.codes });
-const readSearch = () => SCROLLUMA.search.read($("search-text").value, searchContext());
+const readSearch = () => SIEVE.search.read($("search-text").value, searchContext());
 
 function showSearch() {
   const text = $("search-text").value;
   const { says, error } = readSearch();
   $("search-says").textContent = text.trim() ? (error ?? says) : "";
   $("search-ideas").replaceChildren(
-    ...SCROLLUMA.search.ideas(text, searchContext()).slice(0, 5).map((idea) => {
+    ...SIEVE.search.ideas(text, searchContext()).slice(0, 5).map((idea) => {
       const link = createElement("a", "idea", idea.says);
       link.href = idea.url;
       link.target = "_blank";
@@ -709,7 +709,7 @@ function insertCode(code) {
   $("search").open = true;
   const [name] = code.split(":");
   // The same code again replaces the old one, and some work alone.
-  const { isAlone } = SCROLLUMA.search;
+  const { isAlone } = SIEVE.search;
   const rest = isAlone(code) ? [] : input.value.split(/\s+/).filter((word) => word && !isAlone(word) && !word.toLowerCase().startsWith(`${name}:`));
   if (["min", "max", "city"].includes(name) && !rest.includes("in:marketplace")) rest.push("in:marketplace");
   input.value = [...rest, code].join(" ");
@@ -747,7 +747,7 @@ function renderCodes() {
   $("own-codes").querySelector("ul").replaceChildren(...rows);
 }
 
-for (const [level, codes] of SCROLLUMA.search.codes()) {
+for (const [level, codes] of SIEVE.search.codes()) {
   const list = createElement("ul");
   for (const [code, text] of codes) {
     const button = createElement("button", "code", code);
@@ -791,7 +791,7 @@ function showOnMap(ids) {
   map.classList.toggle("spotting", ids.length > 0);
   for (const part of parts) part.classList.toggle("spot", ids.includes(part.dataset.part));
   const [id] = ids;
-  if (!settings.enabled) $("caption").textContent = "Scrolluma is off. Facebook looks normal.";
+  if (!settings.enabled) $("caption").textContent = "Sieve is off. Facebook looks normal.";
   else if (!id) $("caption").textContent = "Click a part or flip a switch to hide it";
   else if (id === "home-feed" && feedPause()) $("caption").textContent = `Home feed: ${PAUSES[feedPause()]}`;
   else $("caption").textContent = `${toggles.get(id).name}: ${isHidden(id) ? "hidden" : "showing"}`;
@@ -814,7 +814,7 @@ map.addEventListener("click", (event) => {
 
 // ---- Rendering ---------------------------------------------------------------
 
-const countToday = (id) => (local.stats?.day === SCROLLUMA.today() ? local.stats.counts[id] : 0) ?? 0;
+const countToday = (id) => (local.stats?.day === SIEVE.today() ? local.stats.counts[id] : 0) ?? 0;
 
 function render() {
   const pause = feedPause();
@@ -876,7 +876,7 @@ function showTrouble(text, buttonText, run) {
 async function findTrouble() {
   const access = { origins: ["https://www.facebook.com/*"] };
   if (!(await chrome.permissions.contains(access))) {
-    return showTrouble("Chrome keeps Scrolluma out of Facebook.", "Allow", async () => {
+    return showTrouble("Chrome keeps Sieve out of Facebook.", "Allow", async () => {
       if (!(await chrome.permissions.request(access))) return;
       await send({ type: "start" });
       $("trouble").replaceChildren();
@@ -888,7 +888,7 @@ async function findTrouble() {
   if (tab.status === "loading" || (await isRunning())) return showHealth();
   await send({ type: "start" });
   if (await isRunning()) return showHealth();
-  showTrouble("Scrolluma isn't running in this tab yet.", "Refresh Facebook", () => {
+  showTrouble("Sieve isn't running in this tab yet.", "Refresh Facebook", () => {
     chrome.tabs.reload(tab.id);
     window.close();
   });
@@ -898,7 +898,7 @@ async function findTrouble() {
 function showHealth() {
   const missing = local.health?.missing ?? [];
   if (!missing.length || !settings.enabled) return;
-  showTrouble(`Scrolluma couldn't read ${missing.join(", ").toLowerCase()} on Facebook's home page.`, "Check now", () => {
+  showTrouble(`Sieve couldn't read ${missing.join(", ").toLowerCase()} on Facebook's home page.`, "Check now", () => {
     openView($("view-activity"));
     $("checkup").click();
   });
@@ -908,7 +908,7 @@ function showHealth() {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "sync" && changes.settings) {
-    settings = { ...structuredClone(SCROLLUMA.defaults), ...changes.settings.newValue };
+    settings = { ...structuredClone(SIEVE.defaults), ...changes.settings.newValue };
   }
   for (const key of Object.keys(local)) {
     if (area === "local" && changes[key]) local[key] = changes[key].newValue;
@@ -926,7 +926,7 @@ Promise.all([chrome.storage.sync.get("settings"), chrome.storage.local.get(local
   ([synced, stored]) => {
     settings = { ...settings, ...synced.settings };
     Object.assign(local, stored);
-    $("features").append(...SCROLLUMA.features.flatMap(createGroup));
+    $("features").append(...SIEVE.features.flatMap(createGroup));
     render();
     loadFeedTopics();
     offerOpenPage();

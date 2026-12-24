@@ -1,9 +1,9 @@
 // Runs on facebook.com. It never removes anything from the page: it writes the
-// active toggles onto <html data-scrolluma="...">, tags what detect.js recognises
-// with data-scrolluma-mark, and content.css does the hiding. That is why turning a
+// active toggles onto <html data-sieve="...">, tags what detect.js recognises
+// with data-sieve-mark, and content.css does the hiding. That is why turning a
 // toggle off brings everything back without a reload.
 (() => {
-  const { detect, picker, topicEngine, follow, followPanel, timelineBar } = SCROLLUMA;
+  const { detect, picker, topicEngine, follow, followPanel, timelineBar } = SIEVE;
   const root = document.documentElement;
   const RECHECK_MS = 250; // A post keeps changing while it loads and plays.
   const LAYOUT_MS = 300;
@@ -13,11 +13,11 @@
   const SEEK_LIMIT = 40; // Stop loading after this many posts without a wanted one.
 
   // What is in storage, and what follows from it.
-  const state = { settings: SCROLLUMA.defaults, picks: [], words: [], allowed: [], usage: null, trust: {}, vocab: null, follows: [], opened: null, me: null };
+  const state = { settings: SIEVE.defaults, picks: [], words: [], allowed: [], usage: null, trust: {}, vocab: null, follows: [], opened: null, me: null };
   let active = new Set();
   let picks = [];
   let allowed = new Set();
-  let followed = new Set(); // Every address of the pages followed in Scrolluma.
+  let followed = new Set(); // Every address of the pages followed in Sieve.
   let pause = null;
 
   const isOn = (...ids) => ids.some((id) => active.has(id));
@@ -29,17 +29,17 @@
     try {
       chrome.runtime.sendMessage(message).catch(() => {});
     } catch {
-      stop(); // Scrolluma was updated or removed, so this copy is cut off.
+      stop(); // Sieve was updated or removed, so this copy is cut off.
     }
   }
 
   // ---- Marks ---------------------------------------------------------------
 
-  const marksOf = (element) => (element.dataset.scrollumaMark ?? "").split(" ").filter(Boolean);
+  const marksOf = (element) => (element.dataset.sieveMark ?? "").split(" ").filter(Boolean);
 
   function setMarks(element, marks) {
-    if (marks.length) element.dataset.scrollumaMark = marks.join(" ");
-    else delete element.dataset.scrollumaMark;
+    if (marks.length) element.dataset.sieveMark = marks.join(" ");
+    else delete element.dataset.sieveMark;
   }
 
   function mark(element, name) {
@@ -51,7 +51,7 @@
 
   // Marks exactly these elements, and drops the mark from any others.
   function markOnly(elements, name) {
-    for (const old of document.querySelectorAll(`[data-scrolluma-mark~="${name}"]`)) {
+    for (const old of document.querySelectorAll(`[data-sieve-mark~="${name}"]`)) {
       if (!elements.has(old)) setMarks(old, marksOf(old).filter((m) => m !== name));
     }
     for (const element of elements) mark(element, name);
@@ -105,6 +105,8 @@
   };
   const DRAWN_MS = 60000; // How long a drawn ad is looked for after Facebook sends it.
   let adsTold = null;
+  // ads.js from before version 10, still in a tab opened then, talks under the old name.
+  const AD_TALK = ["sieve", "scrolluma"];
   let adsHere = false;
   let adsTaken = 0; // This visit, for the report.
   const adsPaused = new Set();
@@ -115,7 +117,7 @@
     const detail = AD_KINDS.filter((kind) => isOn(kind)).join(" ");
     if (detail === adsTold) return;
     adsTold = detail;
-    document.dispatchEvent(new CustomEvent("scrolluma:ads", { detail }));
+    for (const name of AD_TALK) document.dispatchEvent(new CustomEvent(`${name}:ads`, { detail }));
   }
 
   const shortText = (value, length) => (typeof value === "string" ? value.slice(0, length) : "");
@@ -237,17 +239,17 @@
   function decide({ topics, kinds }) {
     const explain = (name, why, topic) => ({
       name, why, clues: topic?.clues ?? [],
-      topic: topic && !topic.id.startsWith("own:") ? { id: topic.id, label: SCROLLUMA.tasteName(topic.id) } : null,
+      topic: topic && !topic.id.startsWith("own:") ? { id: topic.id, label: SIEVE.tasteName(topic.id) } : null,
     });
 
     const unwanted = topics.find(({ id }) => taste.avoidTopics.includes(id));
     if (unwanted) {
       const reasons = unwanted.words.slice(0, 3);
       if (unwanted.chance) reasons.push(`AI ${Math.round(unwanted.chance * 100)}% sure`);
-      return explain("unwanted", `${SCROLLUMA.tasteName(unwanted.id)}: ${reasons.join(", ")}`, unwanted);
+      return explain("unwanted", `${SIEVE.tasteName(unwanted.id)}: ${reasons.join(", ")}`, unwanted);
     }
     const badKind = kinds.find((kind) => taste.avoidKinds.includes(kind));
-    if (badKind) return explain("unwanted", `Kind of post: ${SCROLLUMA.tasteName(`kind:${badKind}`)}`);
+    if (badKind) return explain("unwanted", `Kind of post: ${SIEVE.tasteName(`kind:${badKind}`)}`);
 
     const { wantTopics, wantKinds, others } = taste;
     if (!wantTopics.length && !wantKinds.length) return null;
@@ -257,7 +259,7 @@
     if (others === "show") return null;
     if (others === "fade") return { name: "faded" };
     if (!rightKind) return explain("others", "Not a kind of post you picked");
-    if (topics.length) return explain("others", `About ${SCROLLUMA.tasteName(topics[0].id)}, not what you picked`, topics[0]);
+    if (topics.length) return explain("others", `About ${SIEVE.tasteName(topics[0].id)}, not what you picked`, topics[0]);
     return others === "all" ? explain("others", "Not about anything you picked") : null;
   }
 
@@ -312,7 +314,7 @@
     try {
       reply = await chrome.runtime.sendMessage({ type: "think", texts, own: ownTopics });
     } catch {
-      // Scrolluma was updated or removed. stop() follows with the next message.
+      // Sieve was updated or removed. stop() follows with the next message.
     }
     isAsking = false;
     const answered = texts.map((text) => asked.get(text)).filter(Boolean);
@@ -374,10 +376,10 @@
     if (misses < SEEK_LIMIT || !feed) return;
     const children = [...feed.children];
     const rest = children.slice(children.findIndex((child) => child.contains(posts[first])));
-    const isNew = !document.querySelector('[data-scrolluma-mark~="seek-stop"]');
+    const isNew = !document.querySelector('[data-sieve-mark~="seek-stop"]');
     for (const child of rest) mark(child, "seek-stop");
     if (!isNew) return;
-    picker.toast(`No match in the last ${misses} posts, so Scrolluma stopped loading more.`, {
+    picker.toast(`No match in the last ${misses} posts, so Sieve stopped loading more.`, {
       label: "Keep looking",
       run() {
         seekFrom = detect.allPosts().at(-1);
@@ -567,7 +569,7 @@
 
   function updatePage() {
     const page = isHome() ? "home" : "other";
-    if (root.dataset.scrollumaPage !== page) root.dataset.scrollumaPage = page;
+    if (root.dataset.sievePage !== page) root.dataset.sievePage = page;
   }
 
   function onMutations(records) {
@@ -602,11 +604,11 @@
       settings.limit > 0 && settings.enabled && isHome() && !isOn("home-feed") &&
       document.visibilityState === "visible" && document.hasFocus();
     if (isReading) send({ type: "spent", seconds: TICK_SECONDS });
-    if (SCROLLUMA.feedPause(settings, usage) !== pause) apply();
+    if (SIEVE.feedPause(settings, usage) !== pause) apply();
     checkHealth();
   }
 
-  // Once per visit, look whether Scrolluma can still read the page. Give it time to
+  // Once per visit, look whether Sieve can still read the page. Give it time to
   // load before calling something missing.
   let healthChecks = 0;
   let isHealthKnown = false;
@@ -643,15 +645,15 @@
   function apply() {
     const { settings } = state;
     const before = pause;
-    pause = SCROLLUMA.feedPause(settings, state.usage);
-    active = new Set(SCROLLUMA.activeIds(settings));
+    pause = SIEVE.feedPause(settings, state.usage);
+    active = new Set(SIEVE.activeIds(settings));
     if (pause) active.add("home-feed");
     if (settings.enabled && state.words.length) active.add("muted");
     if (settings.enabled && (settings.topics.want.length || settings.topics.avoid.length)) active.add("topics");
     if (settings.enabled && state.follows.length) active.add("follow");
     picks = settings.enabled ? state.picks : [];
-    root.dataset.scrolluma = [...active].join(" ");
-    root.toggleAttribute("data-scrolluma-picks", picks.length > 0);
+    root.dataset.sieve = [...active].join(" ");
+    root.toggleAttribute("data-sieve-picks", picks.length > 0);
     tellAds();
     if (!isIdle()) {
       checkPosts(detect.allPosts());
@@ -665,7 +667,7 @@
 
   const onStored = {
     settings(value) {
-      state.settings = { ...SCROLLUMA.defaults, ...value };
+      state.settings = { ...SIEVE.defaults, ...value };
       seekFrom = null;
       unmarkAll("seek-stop");
       setTaste();
@@ -693,7 +695,7 @@
       setTaste();
     },
     vocab(value) {
-      const next = SCROLLUMA.learnedWords(value);
+      const next = SIEVE.learnedWords(value);
       if (JSON.stringify(next) === JSON.stringify(learned)) return;
       learned = next;
       // Posts already looked at keep their verdict, so nothing vanishes mid-read.
@@ -719,7 +721,7 @@
     for (const key of keys) onStored[key](changes[key].newValue);
     if (keys.some((key) => !["usage", "trust", "vocab", "corrections"].includes(key))) apply();
     else if (keys.some((key) => ["trust", "corrections"].includes(key)) && isOn("topics")) checkPosts(detect.allPosts());
-    else if (keys.includes("usage") && SCROLLUMA.feedPause(state.settings, state.usage) !== pause) apply();
+    else if (keys.includes("usage") && SIEVE.feedPause(state.settings, state.usage) !== pause) apply();
   }
 
   // ---- Point and hide ------------------------------------------------------
@@ -736,7 +738,7 @@
     if (isPost) await letAiRead([element], 1000);
     const topic = isPost && lookAt(element).topics.find(({ id }) => !id.startsWith("own:"))?.id;
     if (!topic || state.settings.topics.avoid.includes(topic)) return picker.toast(`Hidden: ${pick.label}`, undo);
-    const name = SCROLLUMA.tasteName(topic);
+    const name = SIEVE.tasteName(topic);
     picker.toast(`Hidden: ${pick.label}`, undo, {
       label: `Hide all ${name}`,
       run() {
@@ -789,21 +791,25 @@
 
   // ---- Start and stop ------------------------------------------------------
 
-  // Until version 9 the extension was called Nirob. A copy from then, in a tab that
-  // is still open, only listens to that name and leaves its marks on the page.
-  function stepOverOldName() {
-    root.dispatchEvent(new Event("nirob:replace"));
-    for (const element of document.querySelectorAll("nirob-follow, nirob-timeline, nirob-layer")) element.remove();
-    for (const element of document.querySelectorAll("[data-nirob], [data-nirob-mark], [data-nirob-post]")) {
-      for (const key of Object.keys(element.dataset)) if (key.startsWith("nirob")) delete element.dataset[key];
+  // The extension was called Nirob until version 9 and Scrolluma until version 10. A
+  // copy from then, in a tab that is still open, only listens to its own name and
+  // leaves its marks on the page.
+  function stepOverOldNames() {
+    for (const name of ["nirob", "scrolluma"]) {
+      root.dispatchEvent(new Event(`${name}:replace`));
+      for (const element of document.querySelectorAll(`${name}-follow, ${name}-timeline, ${name}-layer`)) element.remove();
+      const marks = ["", "-mark", "-post", "-page", "-beside", "-picks"].map((part) => `[data-${name}${part}]`);
+      for (const element of document.querySelectorAll(marks.join(", "))) {
+        for (const key of Object.keys(element.dataset)) if (key.startsWith(name)) delete element.dataset[key];
+      }
     }
   }
 
   // Only one copy may run. After an update, background.js adds the new copy to
   // open tabs, and this event tells the old one to step aside.
-  root.dispatchEvent(new Event("scrolluma:replace"));
-  stepOverOldName();
-  root.addEventListener("scrolluma:replace", stop, { once: true });
+  root.dispatchEvent(new Event("sieve:replace"));
+  stepOverOldNames();
+  root.addEventListener("sieve:replace", stop, { once: true });
 
   const observer = new MutationObserver(onMutations);
   const ticker = setInterval(tick, TICK_SECONDS * 1000);
@@ -814,8 +820,10 @@
     for (const timer of [waitTimer, layoutTimer, reportTimer]) clearTimeout(timer);
     removeEventListener("pagehide", sendReport);
     removeEventListener("contextmenu", onRightClick, true);
-    document.removeEventListener("scrolluma:ads-found", onAdsFound);
-    document.removeEventListener("scrolluma:ads-here", onAdsHere);
+    for (const name of AD_TALK) {
+      document.removeEventListener(`${name}:ads-found`, onAdsFound);
+      document.removeEventListener(`${name}:ads-here`, onAdsHere);
+    }
     picker.close();
     followPanel.hide();
     timelineBar.hide();
@@ -830,8 +838,10 @@
   const onAdsHere = () => { adsHere = true; };
 
   updatePage();
-  document.addEventListener("scrolluma:ads-found", onAdsFound);
-  document.addEventListener("scrolluma:ads-here", onAdsHere);
+  for (const name of AD_TALK) {
+    document.addEventListener(`${name}:ads-found`, onAdsFound);
+    document.addEventListener(`${name}:ads-here`, onAdsHere);
+  }
   addEventListener("pagehide", sendReport);
   addEventListener("contextmenu", onRightClick, true);
   chrome.storage.onChanged.addListener(onStorageChange);

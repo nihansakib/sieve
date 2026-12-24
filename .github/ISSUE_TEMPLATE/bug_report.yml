@@ -1,5 +1,5 @@
 name: Something doesn't work
-description: Something on Facebook isn't hidden, or Scrolluma shows a red ! on its icon.
+description: Something on Facebook isn't hidden, or Sieve shows a red ! on its icon.
 body:
   - type: textarea
     id: what
@@ -12,7 +12,7 @@ body:
     id: report
     attributes:
       label: Check-up report
-      description: In Scrolluma's popup, on the Facebook home page, go to Activity → Run check-up → Copy report and paste it here. It holds no names and no post text.
+      description: In Sieve's popup, on the Facebook home page, go to Activity → Run check-up → Copy report and paste it here. It holds no names and no post text.
       render: text
     validations:
       required: true

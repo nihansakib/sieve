@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 for (const file of ["shared/features.js", "shared/follow.js"]) {
   (0, eval)(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
 }
-const { parse, keyOf, partOf, embedUrl, sections, newPosts, nameOf } = SCROLLUMA.follow;
+const { parse, keyOf, partOf, embedUrl, sections, newPosts, nameOf } = SIEVE.follow;
 
 let total = 0;
 let failed = 0;

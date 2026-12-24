@@ -36,7 +36,7 @@ function embed(href) {
 // ---- The popup, as it looks after a visit to Facebook -------------------------
 
 async function takePopups() {
-  const profile = await mkdtemp(join(tmpdir(), "scrolluma-images-"));
+  const profile = await mkdtemp(join(tmpdir(), "sieve-images-"));
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chromium", headless: true, viewport: { width: 340, height: 540 }, deviceScaleFactor: 2,
     args: [`--disable-extensions-except=${ROOT}`, `--load-extension=${ROOT}`, "--host-resolver-rules=MAP * ~NOTFOUND"],
@@ -52,15 +52,15 @@ async function takePopups() {
   });
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker");
   await worker.evaluate(() => chrome.storage.sync.set({ settings: {
-    ...SCROLLUMA.defaults,
-    on: { ...SCROLLUMA.defaults.on, stories: true, suggested: true, junk: true, "meta-ai": true },
-    topics: { ...SCROLLUMA.defaults.topics, want: ["cricket", "food"], avoid: ["politics", "violence"] },
+    ...SIEVE.defaults,
+    on: { ...SIEVE.defaults.on, stories: true, suggested: true, junk: true, "meta-ai": true },
+    topics: { ...SIEVE.defaults.topics, want: ["cricket", "food"], avoid: ["politics", "violence"] },
   } }));
 
   const fb = await context.newPage();
   await fb.setViewportSize({ width: 1200, height: 900 });
   await fb.goto("https://www.facebook.com/");
-  await fb.waitForFunction(() => document.documentElement.dataset.scrolluma !== undefined);
+  await fb.waitForFunction(() => document.documentElement.dataset.sieve !== undefined);
   await fb.waitForTimeout(1500); // Counts and the list of hidden posts are saved in batches.
 
   const popup = await context.newPage();
@@ -115,13 +115,13 @@ async function compose(shots) {
     @font-face { font-family: "Schibsted Grotesk"; src: url(${font}) format("woff2"); font-weight: 400 900; }
     * { box-sizing: border-box; }
     body { margin: 0; overflow: hidden; color: #fff; font-family: "Schibsted Grotesk", sans-serif;
-      background: radial-gradient(circle at 88% 8%, rgb(255 203 97 / 0.28), transparent 34%),
-        linear-gradient(135deg, #43389c, #1a1a48 70%); }
+      background: radial-gradient(circle at 88% 8%, rgb(255 154 92 / 0.3), transparent 34%),
+        linear-gradient(135deg, #6e2246, #22101d 70%); }
     .frame { display: flex; align-items: center; height: 100vh; }
     .text { flex: 1; }
     .brand { display: flex; align-items: center; gap: 0.5em; font-weight: 700; }
     h1 { margin: 0; font-weight: 800; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
-    p { margin: 0; color: #d6d8f3; line-height: 1.4; text-wrap: pretty; }
+    p { margin: 0; color: #f4dbe3; line-height: 1.4; text-wrap: pretty; }
     .shot { flex: none; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.1); }
     .shot img { display: block; width: 100%; }`;
   const render = async (path, width, height, body) => {
@@ -130,7 +130,7 @@ async function compose(shots) {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path, type: "png" });
   };
-  const brand = (size) => `<div class="brand" style="font-size: ${size}px"><img src="${logo}" style="width: ${size * 1.9}px"> Scrolluma</div>`;
+  const brand = (size) => `<div class="brand" style="font-size: ${size}px"><img src="${logo}" style="width: ${size * 1.9}px"> Sieve</div>`;
   const slide = (shot, title, text, { width = 1280, height = 800, scale = 1.27 } = {}) => `
     <div class="frame" style="padding: 0 ${width * 0.075}px; gap: ${width * 0.06}px">
       <div class="text">
@@ -156,14 +156,14 @@ async function compose(shots) {
   await render(join(DOCS, "store", "promo-small.png"), 440, 280, `
     <div class="frame" style="flex-direction: column; justify-content: center; gap: 18px; text-align: center">
       <img src="${logo}" style="width: 84px">
-      <h1 style="font-size: 40px">Scrolluma</h1>
+      <h1 style="font-size: 40px">Sieve</h1>
       <p style="font-size: 18px; margin-top: -8px">Facebook, without the noise</p>
     </div>`);
   await render(join(DOCS, "store", "marquee.png"), 1400, 560,
     slide("hide", "Facebook, without the noise", "Block ads and hide what you don't want to see. Everything runs on your computer.", { width: 1400, height: 560, scale: 0.88 }));
   // GitHub's social preview: 1280 × 640.
   await render(join(DOCS, "social-preview.png"), 1280, 640,
-    slide("hide", "Scrolluma for Facebook", "Block ads and hide the parts you don't want to see: feed, stories, reels, Meta AI and more.", { height: 640, scale: 1.04 }));
+    slide("hide", "Sieve for Facebook", "Block ads and hide the parts you don't want to see: feed, stories, reels, Meta AI and more.", { height: 640, scale: 1.04 }));
   await browser.close();
 }
 

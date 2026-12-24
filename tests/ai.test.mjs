@@ -6,7 +6,7 @@ import { gunzipSync } from "node:zlib";
 const root = new URL("../", import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), "utf8");
 for (const file of ["shared/features.js", "content/words.js", "content/topics.js"]) (0, eval)(read(file));
-const { combine, createClassifier } = SCROLLUMA.topicEngine;
+const { combine, createClassifier } = SIEVE.topicEngine;
 
 const ort = await import(new URL("ai/ort/ort.wasm.min.mjs", root));
 const { createBrain } = await import(new URL("ai/brain.js", root));

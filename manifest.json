@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Scrolluma for Facebook",
-  "short_name": "Scrolluma",
-  "version": "9.2.2",
+  "name": "Sieve for Facebook",
+  "short_name": "Sieve",
+  "version": "10.0.0",
   "description": "Block Facebook ads and hide the parts you don't want to see: feed, stories, reels, Meta AI and more.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "contextMenus", "scripting", "offscreen"],
@@ -15,7 +15,7 @@
   },
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Scrolluma",
+    "default_title": "Sieve",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
@@ -27,11 +27,11 @@
   "background": { "service_worker": "background.js" },
   "cross_origin_embedder_policy": { "value": "require-corp" },
   "cross_origin_opener_policy": { "value": "same-origin" },
-  "omnibox": { "keyword": "scrolluma" },
+  "omnibox": { "keyword": "sieve" },
   "commands": {
     "toggle": {
       "suggested_key": { "default": "Alt+Shift+N" },
-      "description": "Turn Scrolluma on or off"
+      "description": "Turn Sieve on or off"
     },
     "pick": {
       "suggested_key": { "default": "Alt+Shift+H" },

@@ -1,8 +1,8 @@
-// Runs inside Facebook's page embed, but only where Scrolluma put it. Reads which
-// posts it shows, so Scrolluma can say what is new and what the page is mostly about.
+// Runs inside Facebook's page embed, but only where Sieve put it. Reads which
+// posts it shows, so Sieve can say what is new and what the page is mostly about.
 (() => {
   const params = new URLSearchParams(location.search);
-  const key = params.get("scrolluma");
+  const key = params.get("sieve");
   const isShown = params.get("shown") === "1";
   const homes = [new URL(chrome.runtime.getURL("/")).origin, "https://www.facebook.com", "https://web.facebook.com"];
   if (!key || !homes.includes(location.ancestorOrigins[0])) return;
@@ -11,7 +11,7 @@
   const EMPTY_MS = 2000;
   const SETTLE_MS = 400;
   const SETTLE_LIMIT_MS = 1500;
-  const { topicEngine, follow } = SCROLLUMA;
+  const { topicEngine, follow } = SIEVE;
   const textOf = (element) => element.textContent.replace(/\s+/g, " ").trim();
 
   function hash(text) {

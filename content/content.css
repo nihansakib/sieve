@@ -1,82 +1,82 @@
-/* html[data-scrolluma] lists the active toggles. data-scrolluma-mark is set by
+/* html[data-sieve] lists the active toggles. data-sieve-mark is set by
    content.js on things CSS can't recognise by itself. */
 
 /* Home feed */
-html[data-scrolluma~="home-feed"][data-scrolluma-page="home"] [role="main"] :is([aria-posinset]:not([role]), [data-scrolluma-post]),
-html[data-scrolluma~="home-feed"][data-scrolluma-page="home"] [role="feed"],
-html[data-scrolluma~="home-feed"][data-scrolluma-page="home"] [data-scrolluma-mark~="home-feed"],
+html[data-sieve~="home-feed"][data-sieve-page="home"] [role="main"] :is([aria-posinset]:not([role]), [data-sieve-post]),
+html[data-sieve~="home-feed"][data-sieve-page="home"] [role="feed"],
+html[data-sieve~="home-feed"][data-sieve-page="home"] [data-sieve-mark~="home-feed"],
 
 /* Stories. Their cards are numbered too, but with a role; posts have none. */
-html[data-scrolluma~="stories"] [role="main"] [role="region"]:has(a[href*="/stories/"]):not(:has([aria-posinset]:not([role]))),
+html[data-sieve~="stories"] [role="main"] [role="region"]:has(a[href*="/stories/"]):not(:has([aria-posinset]:not([role]))),
 
 /* Reels */
-html[data-scrolluma~="reels-feed"] [data-scrolluma-mark~="reels-feed"],
-html[data-scrolluma~="reels-feed"][data-scrolluma-page="home"] [role="main"] [role="region"]:has(a[href*="/reel/"]):not(:has([aria-posinset]:not([role]))),
-html[data-scrolluma~="reels-tab"] [role="banner"] [role="navigation"] li:has(a:is([href*="/watch"], [href*="/reel/"])),
-html[data-scrolluma~="reels-tab"][data-scrolluma-page="home"] [role="navigation"] li:has(a:is([href*="/watch"], [href*="/reel/"])),
+html[data-sieve~="reels-feed"] [data-sieve-mark~="reels-feed"],
+html[data-sieve~="reels-feed"][data-sieve-page="home"] [role="main"] [role="region"]:has(a[href*="/reel/"]):not(:has([aria-posinset]:not([role]))),
+html[data-sieve~="reels-tab"] [role="banner"] [role="navigation"] li:has(a:is([href*="/watch"], [href*="/reel/"])),
+html[data-sieve~="reels-tab"][data-sieve-page="home"] [role="navigation"] li:has(a:is([href*="/watch"], [href*="/reel/"])),
 
 /* Posts */
-html[data-scrolluma~="sponsored"] [data-scrolluma-mark~="sponsored"],
+html[data-sieve~="sponsored"] [data-sieve-mark~="sponsored"],
 
 /* Ads that reached the page anyway (content/ads.js takes the rest out of Facebook's data) */
-html[data-scrolluma~="video-ads"] [data-scrolluma-mark~="video-ads"],
-html[data-scrolluma~="market-ads"] [data-scrolluma-mark~="market-ads"],
-html[data-scrolluma~="search-ads"] [data-scrolluma-mark~="search-ads"],
+html[data-sieve~="video-ads"] [data-sieve-mark~="video-ads"],
+html[data-sieve~="market-ads"] [data-sieve-mark~="market-ads"],
+html[data-sieve~="search-ads"] [data-sieve-mark~="search-ads"],
 
-html[data-scrolluma~="suggested-posts"] [data-scrolluma-mark~="suggested-posts"],
-html[data-scrolluma~="people"] [data-scrolluma-mark~="people"],
-html[data-scrolluma~="repeated"] [data-scrolluma-mark~="repeated"],
-html[data-scrolluma~="bait"] [data-scrolluma-mark~="bait"],
-html[data-scrolluma~="muted"] [data-scrolluma-mark~="muted"],
-html[data-scrolluma~="topics"][data-scrolluma-page="home"] :is([data-scrolluma-mark~="unwanted"], [data-scrolluma-mark~="others"], [data-scrolluma-mark~="seek-stop"]),
-html[data-scrolluma~="follow"][data-scrolluma-page="home"] :is([data-scrolluma-mark~="unfollowed"], [data-scrolluma-mark~="seek-stop"]),
+html[data-sieve~="suggested-posts"] [data-sieve-mark~="suggested-posts"],
+html[data-sieve~="people"] [data-sieve-mark~="people"],
+html[data-sieve~="repeated"] [data-sieve-mark~="repeated"],
+html[data-sieve~="bait"] [data-sieve-mark~="bait"],
+html[data-sieve~="muted"] [data-sieve-mark~="muted"],
+html[data-sieve~="topics"][data-sieve-page="home"] :is([data-sieve-mark~="unwanted"], [data-sieve-mark~="others"], [data-sieve-mark~="seek-stop"]),
+html[data-sieve~="follow"][data-sieve-page="home"] :is([data-sieve-mark~="unfollowed"], [data-sieve-mark~="seek-stop"]),
 
 /* The page of somebody in Checking link: all but their posts */
-html[data-scrolluma~="follow"] [data-scrolluma-mark~="beside"],
+html[data-sieve~="follow"] [data-sieve-mark~="beside"],
 
 /* The user's own posts, while the home feed shows somebody from Checking link */
-html[data-scrolluma~="follow"][data-scrolluma-page="home"] scrolluma-follow[data-open] ~ *,
+html[data-sieve~="follow"][data-sieve-page="home"] sieve-follow[data-open] ~ *,
 
 /* Point and hide */
-html[data-scrolluma-picks] :is([data-scrolluma-mark~="author"], [data-scrolluma-mark~="block"]),
+html[data-sieve-picks] :is([data-sieve-mark~="author"], [data-sieve-mark~="block"]),
 
 /* Meta AI */
-html[data-scrolluma~="meta-ai-search"] [data-scrolluma-mark~="meta-ai-search"],
-html[data-scrolluma~="meta-ai-sidebar"] [data-scrolluma-mark~="meta-ai-sidebar"],
-html[data-scrolluma~="meta-ai-posts"] [data-scrolluma-mark~="meta-ai-posts"],
+html[data-sieve~="meta-ai-search"] [data-sieve-mark~="meta-ai-search"],
+html[data-sieve~="meta-ai-sidebar"] [data-sieve-mark~="meta-ai-sidebar"],
+html[data-sieve~="meta-ai-posts"] [data-sieve-mark~="meta-ai-posts"],
 
 /* Comments: the comments themselves, then the box for writing one */
-html[data-scrolluma~="comments"] [role="article"][aria-label]:not([aria-posinset]):not([aria-labelledby]):has(a[href*="comment_id="]),
-html[data-scrolluma~="comments"] :is([role="article"], [aria-posinset], [role="dialog"], [role="complementary"]) form[role="presentation"]:has([role="textbox"]),
+html[data-sieve~="comments"] [role="article"][aria-label]:not([aria-posinset]):not([aria-labelledby]):has(a[href*="comment_id="]),
+html[data-sieve~="comments"] :is([role="article"], [aria-posinset], [role="dialog"], [role="complementary"]) form[role="presentation"]:has([role="textbox"]),
 
 /* Sidebars. Home only: elsewhere these roles hold menus and photo comments. */
-html[data-scrolluma~="left-sidebar"][data-scrolluma-page="home"] [role="navigation"]:not([role="banner"] *),
-html[data-scrolluma~="right-sidebar"][data-scrolluma-page="home"] [role="complementary"],
-html[data-scrolluma~="sidebar-ads"][data-scrolluma-page="home"] [data-scrolluma-mark~="sidebar-ads"],
-html[data-scrolluma~="contacts"][data-scrolluma-page="home"] [data-scrolluma-mark~="contacts"],
+html[data-sieve~="left-sidebar"][data-sieve-page="home"] [role="navigation"]:not([role="banner"] *),
+html[data-sieve~="right-sidebar"][data-sieve-page="home"] [role="complementary"],
+html[data-sieve~="sidebar-ads"][data-sieve-page="home"] [data-sieve-mark~="sidebar-ads"],
+html[data-sieve~="contacts"][data-sieve-page="home"] [data-sieve-mark~="contacts"],
 
 /* Top tabs, and the same links in the home page's left menu */
-html[data-scrolluma~="nav-marketplace"] [role="banner"] [role="navigation"] li:has(a[href*="/marketplace"]),
-html[data-scrolluma~="nav-marketplace"][data-scrolluma-page="home"] [role="navigation"] li:has(a[href*="/marketplace"]),
-html[data-scrolluma~="nav-groups"] [role="banner"] [role="navigation"] li:has(a:is([href*="/groups/?"], [href$="/groups/"])),
-html[data-scrolluma~="nav-groups"][data-scrolluma-page="home"] [role="navigation"] li:has(a:is([href*="/groups/?"], [href$="/groups/"])),
-html[data-scrolluma~="nav-gaming"] [role="banner"] [role="navigation"] li:has(a[href*="/gaming"]),
-html[data-scrolluma~="nav-gaming"][data-scrolluma-page="home"] [role="navigation"] li:has(a[href*="/gaming"]) {
+html[data-sieve~="nav-marketplace"] [role="banner"] [role="navigation"] li:has(a[href*="/marketplace"]),
+html[data-sieve~="nav-marketplace"][data-sieve-page="home"] [role="navigation"] li:has(a[href*="/marketplace"]),
+html[data-sieve~="nav-groups"] [role="banner"] [role="navigation"] li:has(a:is([href*="/groups/?"], [href$="/groups/"])),
+html[data-sieve~="nav-groups"][data-sieve-page="home"] [role="navigation"] li:has(a:is([href*="/groups/?"], [href$="/groups/"])),
+html[data-sieve~="nav-gaming"] [role="banner"] [role="navigation"] li:has(a[href*="/gaming"]),
+html[data-sieve~="nav-gaming"][data-sieve-page="home"] [role="navigation"] li:has(a[href*="/gaming"]) {
   display: none !important;
 }
 
 /* Topics and pages: posts you want, and posts you don't mind */
-html:is([data-scrolluma~="topics"], [data-scrolluma~="follow"])[data-scrolluma-page="home"] [data-scrolluma-mark~="wanted"] {
+html:is([data-sieve~="topics"], [data-sieve~="follow"])[data-sieve-page="home"] [data-sieve-mark~="wanted"] {
   border-radius: 8px;
   outline: 2px solid #e0a63c;
   outline-offset: 2px;
 }
 
 /* The AI is still reading these. It takes a moment, and at most a second and a half. */
-html[data-scrolluma~="topics"][data-scrolluma-page="home"] [data-scrolluma-mark~="thinking"] {
+html[data-sieve~="topics"][data-sieve-page="home"] [data-sieve-mark~="thinking"] {
   opacity: 0;
 }
 
-html:is([data-scrolluma~="topics"], [data-scrolluma~="follow"])[data-scrolluma-page="home"] [data-scrolluma-mark~="faded"]:not(:hover, :focus-within) {
+html:is([data-sieve~="topics"], [data-sieve~="follow"])[data-sieve-page="home"] [data-sieve-mark~="faded"]:not(:hover, :focus-within) {
   opacity: 0.25;
 }

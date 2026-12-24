@@ -1,7 +1,7 @@
 // Search in the user's own words, or with short codes such as year:2023. Both become
 // one of Facebook's own addresses, so they only find what Facebook shows the user
 // anyway. Facebook doesn't document these addresses, so all of them are in this file.
-SCROLLUMA.search = (() => {
+SIEVE.search = (() => {
   const FACEBOOK = "https://www.facebook.com";
   const FIRST_YEAR = 2004; // When Facebook began.
   const KINDS = ["posts", "photos", "videos", "people", "pages", "groups", "events", "places", "marketplace"];
@@ -154,7 +154,7 @@ SCROLLUMA.search = (() => {
     if (!has("in", "on", "by")) take(FRIENDS, { by: "friends" });
     if (!has("in", "on", "by")) {
       for (const page of pages) {
-        const names = [SCROLLUMA.follow.shortName(page), page.name?.split(" ")[0]].filter((name) => name?.length > 3);
+        const names = [SIEVE.follow.shortName(page), page.name?.split(" ")[0]].filter((name) => name?.length > 3);
         const escaped = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
         if (names.length && take(phrase(`(?:${escaped.join("|")})(?:r|er|র|ের|'s|\\s+er|\\s+এর)?`), { on: page.key })) break;
       }
@@ -178,14 +178,14 @@ SCROLLUMA.search = (() => {
 
   function findPage(text, pages) {
     const word = text.toLowerCase();
-    const { key } = SCROLLUMA.follow.parse(text);
+    const { key } = SIEVE.follow.parse(text);
     return pages.find((page) => page.key === word || [page.key, ...(page.aliases ?? [])].includes(key)) ??
       pages.find((page) => page.name?.toLowerCase().replaceAll(" ", "").startsWith(word));
   }
 
   function readLink(text) {
     if (!/(facebook|fb)\.com\//i.test(text)) return null;
-    const { error, ...page } = SCROLLUMA.follow.parse(text);
+    const { error, ...page } = SIEVE.follow.parse(text);
     return error ? null : page;
   }
 
@@ -305,21 +305,21 @@ SCROLLUMA.search = (() => {
         return { url: `${FACEBOOK}/search/top/?${new URLSearchParams({ q: query })}`, says: `Everything with ${query}: posts, people, videos, groups and more` };
       }
       if (!page) return { error: `Check the link of ${wanted} first, or write ${shown}: with the link` };
-      const name = SCROLLUMA.follow.nameOf(page);
+      const name = SIEVE.follow.nameOf(page);
       if (!isAlone(shown)) return { error: `${shown}:${wanted} works alone. To search their posts, use on:${wanted}` };
       const part = SHOWN[shown];
-      const { url } = SCROLLUMA.follow.sections(page).find(({ label }) => label === part);
+      const { url } = SIEVE.follow.sections(page).find(({ label }) => label === part);
       return { url, page: { key: page.key, url: page.url }, part, says: `${shown === "about" ? "About" : `${part} of`} ${name}, in your feed` };
     }
     const wanted = found.with ?? found.on;
     const page = wanted && findPage(wanted, pages);
     if (wanted && !page) return { error: `Check the link of ${wanted} first, then ${found.with ? "with" : "on"}: finds it` };
-    const name = page && SCROLLUMA.follow.nameOf(page);
+    const name = page && SIEVE.follow.nameOf(page);
     const number = page && numberOf(page);
     if (found.with) {
       if (!isAlone("with")) return { error: "with: works alone, without other words" };
-      if (!number) return { error: `Open All posts of ${name} once, so Scrolluma learns its number` };
-      if (!me) return { error: "Open your Facebook feed once while logged in, so Scrolluma knows who you are" };
+      if (!number) return { error: `Open All posts of ${name} once, so Sieve learns its number` };
+      if (!me) return { error: "Open your Facebook feed once while logged in, so Sieve knows who you are" };
       return { url: `${FACEBOOK}/friendship/${me}/${number}/`, says: `What you and ${name} share: posts, photos and comments` };
     }
 
@@ -353,7 +353,7 @@ SCROLLUMA.search = (() => {
     if (page && (writer || kind !== "posts")) return { error: "on: works with posts, dates and sort: only" };
     // Facebook took these filters away from photos and videos in 2025.
     if (kind !== "posts" && (from || writer || found.sort)) return { error: "Dates, by: and sort: work with posts only" };
-    if (page && !number) return { error: `Open All posts of ${name} once, so Scrolluma learns its number` };
+    if (page && !number) return { error: `Open All posts of ${name} once, so Sieve learns its number` };
 
     const params = new URLSearchParams({ q: query });
     const filters = filtersFor({ writer, author: number, from, to, isNewest: Boolean(found.sort) });
